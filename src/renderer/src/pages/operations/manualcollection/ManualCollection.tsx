@@ -903,7 +903,7 @@ export const ManualCollection: React.FC = () => {
                 onKeyDown={handleNoOfCansKeyDown}
                 placeholder="e.g. 4"
                 tabIndex={8}
-                className="font-semibold text-slate-800"
+                className="font-bold text-slate-800"
               />
               <p className="text-xs font-semibold text-slate-700">
                 Total no. cans: <span className="text-primary font-bold">{routeTotalCans}</span>
@@ -923,7 +923,7 @@ export const ManualCollection: React.FC = () => {
                 onKeyDown={handleWeightKeyDown}
                 tabIndex={9}
                 placeholder="e.g. 25.5"
-                className="font-semibold text-slate-800"
+                className="font-bold text-slate-800"
               />
             </div>
 
@@ -940,7 +940,7 @@ export const ManualCollection: React.FC = () => {
                 onKeyDown={handleFatKeyDown}
                 tabIndex={10}
                 placeholder="e.g. 3.5"
-                className="font-semibold text-slate-800"
+                className="font-bold text-slate-800"
               />
             </div>
 
@@ -957,7 +957,7 @@ export const ManualCollection: React.FC = () => {
                 onKeyDown={handleSnfKeyDown}
                 tabIndex={11}
                 placeholder="e.g. 8.5"
-                className="font-semibold text-slate-800"
+                className="font-bold text-slate-800"
               />
             </div>
 

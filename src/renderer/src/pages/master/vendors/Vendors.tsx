@@ -293,7 +293,7 @@ export const Vendors: React.FC = () => {
                   <td className="py-2 px-2 font-semibold text-primary">{item.vendorCode}</td>
                   <td className="py-2 px-2 font-semibold text-primary">{item.mobileNumber}</td>
                   <td className="py-2 px-2 font-semibold text-primary">{item.routeCode}</td>
-                  <td className="py-2 px-2 font-semibold text-primary"></td>
+                  <td className="py-2 px-2 font-semibold text-primary">{item.routeName}</td>
                   <td className="py-2 px-2 font-semibold text-primary">{item.supervisorEmpId}</td>
                 </tr>
               ))}

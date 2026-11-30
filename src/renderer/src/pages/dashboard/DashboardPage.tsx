@@ -16,7 +16,7 @@ import type { DashboardCountDto } from '@shared/dtos/master/master.dto'
 export type DashboardTab = 'analyzed' | 'rejected'
 
 export const DashboardPage: React.FC = () => {
-  const { user, menus } = useAuth()
+  const { user } = useAuth()
   const snap = useSerialSnapshot()
   const { shiftOptions, currentShiftId, loadingShifts, getShiftLabel } = useShift(user?.plant)
   const { verifyConnection } = useNetwork()
@@ -163,61 +163,6 @@ export const DashboardPage: React.FC = () => {
     }
   }
 
-  const hasRouteAccess = menus.some((item) => {
-    const isDirectMatch =
-      String(item.pageId) === '4' ||
-      item.title?.trim().toLowerCase() === 'routes master' ||
-      item.path === '/routes'
-    const isChildMatch = item.children?.some(
-      (child) =>
-        String(child.pageId) === '4' ||
-        child.title?.trim().toLowerCase().includes('vendor') ||
-        child.path === '/routes'
-    )
-    return isDirectMatch || isChildMatch
-  })
-
-  const hasVendorAccess = menus.some((item) => {
-  const isDirectMatch =
-    String(item.pageId) === '5' ||
-    item.title?.trim().toLowerCase().includes('vendor') ||
-    item.path === '/vendors'
-  const isChildMatch = item.children?.some(
-    (child) =>
-      String(child.pageId) === '5' ||
-      child.title?.trim().toLowerCase().includes('vendor') ||
-      child.path === '/vendors'
-  )
-  return isDirectMatch || isChildMatch
-})
-
-  const hasAnalyzeAccess = menus.some((item) => {
-    const isDirectMatch =
-      String(item.pageId) === '3' ||
-      item.title?.trim().toLowerCase() === 'analyze' ||
-      item.path === '/analyze'
-    const isChildMatch = item.children?.some(
-      (child) =>
-        String(child.pageId) === '3' ||
-        child.title?.trim().toLowerCase() === 'analyze' ||
-        child.path === '/analyze'
-    )
-    return isDirectMatch || isChildMatch
-  })
-  const hasProcurementAccess = menus.some((item) => {
-    const isDirectMatch =
-      String(item.pageId) === '1' ||
-      item.title?.trim().toLowerCase() === 'procurement collection' ||
-      item.path === '/procurement-collection'
-    const isChildMatch = item.children?.some(
-      (child) =>
-        String(child.pageId) === '1' ||
-        child.title?.trim().toLowerCase() === 'procurement collection' ||
-        child.path === '/procurement-collection'
-    )
-    return isDirectMatch || isChildMatch
-  })
-
   // 2. Fetch today's analyzed milk collections
   const fetchAnalyzedCollections = async (
     pageNo = analyzedPagination.page,
@@ -304,64 +249,6 @@ export const DashboardPage: React.FC = () => {
     fetchRejectedCollections()
   }, [])
 
-  //sync data
-  const syncMasterDataSilently = async () => {
-    const hasNet = await verifyConnection()
-    if (!hasNet) {
-      return
-    }
-
-    const plant = String(user?.plant || '')
-    const org = String(user?.orgCode || '')
-    const branch = String(user?.branchCode || '')
-
-    if (!plant) {
-      return
-    }
-
-    try {
-      if (org && branch) {
-        await (window as any).api?.syncRoutes(plant, org, branch)
-      }
-    } catch (err) {
-      console.warn('Silent sync routes:', err)
-    }
-
-    try {
-      if (org && branch) {
-        await (window as any).api?.syncSupervisors(plant, org, branch)
-      }
-    } catch (err) {
-      console.warn('Silent sync supervisors:', err)
-    }
-
-    try {
-      if (org && branch) {
-        await (window as any).api?.syncVendors(plant, org, branch)
-      }
-    } catch (err) {
-      console.warn('Silent sync vendors:', err)
-    }
-
-    try {
-      await (window as any).api?.syncUser(plant, 'false')
-    } catch (err) {
-      console.warn('Silent sync user:', err)
-    }
-
-    // 6. Refresh dashboard count cards with the newly synced numbers
-    await fetchDashboardCounts()
-  }
-
-  // console.log('user-plant', user?.plant)
-
-  // Trigger silent sync once when Dashboard mounts and user plant is available
-  useEffect(() => {
-    if (user?.plant && !hasSyncedRef.current) {
-      hasSyncedRef.current = true
-      syncMasterDataSilently()
-    }
-  }, [user?.plant])
 
   // Debounced search / pagination / tab switch
   useEffect(() => {
@@ -399,33 +286,27 @@ export const DashboardPage: React.FC = () => {
             <h5 className="text-[14px] font-semibold text-slate-800 tracking-wider">
               <u>Master Data</u>
             </h5>
-            {hasRouteAccess && (
-              <div className="flex items-center gap-2">
-                <p className="text-[12px] font-semibold text-slate-400 tracking-wider">
-                  Total Routes:
-                </p>
+            <div className="flex items-center gap-2">
+              <p className="text-[12px] font-semibold text-slate-400 tracking-wider">
+                Total Routes:
+              </p>
 
-                <p className="text-[12px] font-bold text-slate-800 uppercase">{counts.route}</p>
-              </div>
-            )}
+              <p className="text-[12px] font-bold text-slate-800 uppercase">{counts.route}</p>
+            </div>
 
-            {hasVendorAccess && (
-              <div className="flex items-center gap-2">
-                <p className="text-[12px] font-semibold text-slate-400 tracking-wider">
-                  Total Vendors:
-                </p>
-                <p className="text-[12px] font-bold text-slate-800 uppercase">{counts.vendor}</p>
-              </div>
-            )}
+            <div className="flex items-center gap-2">
+              <p className="text-[12px] font-semibold text-slate-400 tracking-wider">
+                Total Vendors:
+              </p>
+              <p className="text-[12px] font-bold text-slate-800 uppercase">{counts.vendor}</p>
+            </div>
 
-            {!hasAnalyzeAccess && !hasProcurementAccess && (
-              <div className="flex items-center gap-2">
-                <p className="text-[12px] font-semibold text-slate-400 tracking-wider">
-                  Total Users:
-                </p>
-                <p className="text-[12px] font-bold text-slate-800 uppercase">{counts.user}</p>
-              </div>
-            )}
+            <div className="flex items-center gap-2">
+              <p className="text-[12px] font-semibold text-slate-400 tracking-wider">
+                Total Users:
+              </p>
+              <p className="text-[12px] font-bold text-slate-800 uppercase">{counts.user}</p>
+            </div>
           </div>
 
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-r from-primary to-secondary text-white flex items-center justify-center shadow-md shadow-primary/25">

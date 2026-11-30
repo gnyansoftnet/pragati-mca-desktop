@@ -225,6 +225,7 @@ export const LoginPage: React.FC = () => {
               <User className="w-4 h-4 text-slate-400 shrink-0" />
               <input
                 type="text"
+                autoFocus
                 value={username}
                 disabled={checkingUsers || !hasUsers || isLoggingIn}
                 onChange={(e) => setUsername(e.target.value)}
@@ -266,88 +267,6 @@ export const LoginPage: React.FC = () => {
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-
-              {/* Sync Plant User Trigger or Expandable Input Field */}
-              {/* {!showSyncInput ? (
-              <div className="flex justify-end pr-1">
-                <button
-                  type="button"
-                  disabled={checkingUsers || hasUsers}
-                  onClick={() => {
-                    setShowSyncInput(true)
-                    setSyncStatus(null)
-                  }}
-                  className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-slate-500"
-                >
-                  <CloudSync size={14} className="text-primary" />
-                  <span>Sync Plant User !</span>
-                </button>
-              </div>
-            ) : (
-              <div className="p-3 bg-slate-50/95 border border-slate-200 rounded-xl space-y-2 shadow-xs transition-all">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <CloudSync size={14} className="text-primary" />
-                    Sync Plant User
-                  </span>
-                  {hasUsers && (
-                    <button
-                      type="button"
-                      disabled={isSyncing}
-                      onClick={() => {
-                        setShowSyncInput(false)
-                        setSyncStatus(null)
-                      }}
-                      className="text-slate-400 hover:text-slate-600 cursor-pointer p-0.5 rounded transition"
-                    >
-                      <X size={14} />
-                    </button>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={plantCode}
-                    disabled={isSyncing}
-                    onChange={(e) => setPlantCode(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault()
-                        handleOpenConfirm()
-                      }
-                    }}
-                    placeholder="Plant Code (e.g. 1102)"
-                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-slate-800 focus:ring-1 focus:ring-slate-800 disabled:bg-slate-100"
-                  />
-                  <button
-                    type="button"
-                    disabled={isSyncing || !plantCode.trim()}
-                    onClick={handleOpenConfirm}
-                    className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 disabled:bg-slate-400 text-white rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0 cursor-pointer disabled:cursor-not-allowed shadow-xs"
-                  >
-                    <span>Submit</span>
-                  </button>
-                </div>
-
-                {syncStatus && (
-                  <div
-                    className={`text-[11px] px-2 py-1.5 rounded-lg flex items-center gap-1.5 ${
-                      syncStatus.type === 'success'
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                        : 'bg-rose-50 text-rose-700 border border-rose-200'
-                    }`}
-                  >
-                    {syncStatus.type === 'success' ? (
-                      <CheckCircle2 size={13} className="shrink-0 text-emerald-600" />
-                    ) : (
-                      <AlertCircle size={13} className="shrink-0 text-rose-600" />
-                    )}
-                    <span className="truncate">{syncStatus.text}</span>
-                  </div>
-                )}
-              </div>
-            )} */}
             </div>
 
             {/* Primary Action Button */}

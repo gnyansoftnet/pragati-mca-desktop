@@ -1,8 +1,8 @@
 // import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react'
-// import { UserProfile, UserRole } from '../types/auth'
+// import { UserRole } from '../types/auth'
 // import { DynamicMenuItem } from '../types/menu'
-// import { fetchMenusForRole } from '../services/mockMenuService'
 // import { UserResponseDto } from '@shared/dtos/user/user.dto'
+// import { fetchUserMenus, getFixedMenus } from '../services/menuService'
 
 // interface AuthContextType {
 //   user: UserResponseDto | null
@@ -18,6 +18,7 @@
 // const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 // const AUTH_STORAGE_KEY = 'pragati_mca_auth_user'
+// const MENU_STORAGE_KEY = 'pragati_mca_user_menus'
 
 // export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 //   // Load saved user from localStorage on app launch
@@ -31,7 +32,17 @@
 //   })
 
 //   const [role, setRole] = useState<UserRole>('admin')
-//   const [menus, setMenus] = useState<DynamicMenuItem[]>([])
+
+//   // Initial menu state from localStorage or fixed menus
+//   const [menus, setMenus] = useState<DynamicMenuItem[]>(() => {
+//     try {
+//       const saved = localStorage.getItem(MENU_STORAGE_KEY)
+//       return saved ? JSON.parse(saved) : getFixedMenus()
+//     } catch {
+//       return getFixedMenus()
+//     }
+//   })
+
 //   const [isLoading, setIsLoading] = useState<boolean>(false)
 
 //   // Map backend role (e.g. 'Admin Web') to frontend UserRole ('admin' | 'staff' | 'farmer')
@@ -50,22 +61,25 @@
 //     return {
 //       ...userData,
 //       name: rawName,
-//       roleLabel: userData.role || 'Admin Web',
-//       avatar: initials,
-//       // email: `${rawName.toLowerCase()}@pragatimilk.com`
+//       roleLabel: userData.role,
+//       avatar: initials
 //     }
 //   }
 
-//   // Load menus when user changes
+//   // Load menus when user changes or restores on page reload
 //   useEffect(() => {
 //     if (user) {
 //       const userRole = mapRoleToUserRole(user.role)
 //       setRole(userRole)
-//       fetchMenusForRole(userRole).then((fetchedMenus) => {
-//         setMenus(fetchedMenus)
+
+//       const targetUserId = user.userId || user.id
+//       fetchUserMenus(targetUserId).then((dynamicMenus) => {
+//         setMenus(dynamicMenus)
+//         localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(dynamicMenus))
 //       })
 //     } else {
-//       setMenus([])
+//       setMenus(getFixedMenus())
+//       localStorage.removeItem(MENU_STORAGE_KEY)
 //     }
 //   }, [user])
 
@@ -83,8 +97,13 @@
 //       localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(formatted))
 
 //       const userRole = mapRoleToUserRole(formatted.role)
-//       const fetchedMenus = await fetchMenusForRole(userRole)
-//       setMenus(fetchedMenus)
+//       setRole(userRole)
+
+//       // Fetch dynamic menu using userId from login result
+//       const targetUserId = formatted.userId || formatted.id
+//       const dynamicMenus = await fetchUserMenus(targetUserId)
+//       setMenus(dynamicMenus)
+//       localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(dynamicMenus))
 
 //       return formatted
 //     } finally {
@@ -100,8 +119,9 @@
 
 //   const logout = () => {
 //     setUser(null)
-//     setMenus([])
+//     setMenus(getFixedMenus())
 //     localStorage.removeItem(AUTH_STORAGE_KEY)
+//     localStorage.removeItem(MENU_STORAGE_KEY)
 //   }
 
 //   return (
@@ -130,11 +150,13 @@
 //   return context
 // }
 
+
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 import { UserRole } from '../types/auth'
 import { DynamicMenuItem } from '../types/menu'
 import { UserResponseDto } from '@shared/dtos/user/user.dto'
 import { fetchUserMenus, getFixedMenus } from '../services/menuService'
+import { checkRealInternet } from '../hooks/useNetwork'
 
 interface AuthContextType {
   user: UserResponseDto | null
@@ -151,6 +173,61 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 const AUTH_STORAGE_KEY = 'pragati_mca_auth_user'
 const MENU_STORAGE_KEY = 'pragati_mca_user_menus'
+
+// Helper function to sync plant master data silently if online
+const syncMasterDataSilently = async (userData: UserResponseDto): Promise<void> => {
+  try {
+    const hasNet = await checkRealInternet()
+    if (!hasNet) {
+      console.log('Offline: Skipping background sync during login.')
+      return
+    }
+
+    const plant = String(userData.plant || '')
+    const org = String(userData.orgCode || '')
+    const branch = String(userData.branchCode || '')
+
+    if (!plant) return
+
+    // 1. Sync routes
+    if (org && branch && window.api?.syncRoutes) {
+      try {
+        await window.api.syncRoutes(plant, org, branch)
+      } catch (err) {
+        console.warn('Silent sync routes error:', err)
+      }
+    }
+
+    // 2. Sync supervisors
+    if (org && branch && window.api?.syncSupervisors) {
+      try {
+        await window.api.syncSupervisors(plant, org, branch)
+      } catch (err) {
+        console.warn('Silent sync supervisors error:', err)
+      }
+    }
+
+    // 3. Sync vendors
+    if (org && branch && window.api?.syncVendors) {
+      try {
+        await window.api.syncVendors(plant, org, branch)
+      } catch (err) {
+        console.warn('Silent sync vendors error:', err)
+      }
+    }
+
+    // 4. Sync user & permissions (Populates the local SQLite permissions table)
+    if (window.api?.syncUser) {
+      try {
+        await window.api.syncUser(plant, 'false')
+      } catch (err) {
+        console.warn('Silent sync user error:', err)
+      }
+    }
+  } catch (error) {
+    console.warn('Background sync failed during login:', error)
+  }
+}
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   // Load saved user from localStorage on app launch
@@ -177,7 +254,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const [isLoading, setIsLoading] = useState<boolean>(false)
 
-  // Map backend role (e.g. 'Admin Web') to frontend UserRole ('admin' | 'staff' | 'farmer')
+  // Map backend role to frontend UserRole
   const mapRoleToUserRole = (rawRole: string): UserRole => {
     const lower = (rawRole || '').toLowerCase()
     if (lower.includes('staff') || lower.includes('operator')) return 'staff'
@@ -185,7 +262,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     return 'admin'
   }
 
-  // Helper to format user object with avatar and labels
+  // Format user object
   const formatUser = (userData: any): UserResponseDto => {
     const rawName = userData.userName || 'User'
     const initials = rawName.slice(0, 2).toUpperCase()
@@ -193,12 +270,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     return {
       ...userData,
       name: rawName,
-      roleLabel: userData.role || 'Admin Web',
+      roleLabel: userData.role,
       avatar: initials
     }
   }
 
-  // Load menus when user changes or restores on page reload
+  // Load menus when user restores on app launch / page reload
   useEffect(() => {
     if (user) {
       const userRole = mapRoleToUserRole(user.role)
@@ -215,10 +292,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   }, [user])
 
-  // Login with username and password via window.api.login
+  // Login: Authenticates -> Syncs Master Data & User -> Fetches Menus
   const login = async (userName: string, password = ''): Promise<UserResponseDto> => {
     setIsLoading(true)
     try {
+      // 1. Authenticate user credentials
       const result = await window.api.login(userName, password)
       if (!result || !result.id) {
         throw new Error('Invalid user response from server')
@@ -231,7 +309,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const userRole = mapRoleToUserRole(formatted.role)
       setRole(userRole)
 
-      // Fetch dynamic menu using userId from login result
+      // 2. Sync Master Data & User permissions into local database FIRST
+      await syncMasterDataSilently(formatted)
+
+      // 3. Fetch dynamic menu (Local database now has all fresh permissions!)
       const targetUserId = formatted.userId || formatted.id
       const dynamicMenus = await fetchUserMenus(targetUserId)
       setMenus(dynamicMenus)
