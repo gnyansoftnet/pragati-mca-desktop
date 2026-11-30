@@ -30,3 +30,9 @@ export interface SyncUserRow extends RowDataPacket {
   message: string
   total: number
 }
+
+export interface SyncMasterRow extends RowDataPacket {
+  success: number
+  message: string
+  total: number
+}

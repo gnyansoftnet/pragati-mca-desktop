@@ -62,6 +62,9 @@ const api = {
   // ===================================SYNC PROCESS====================================
   syncUser: (plant: string, intial: string): Promise<SyncSucess> =>
     ipcRenderer.invoke('user-sync:syncUser', plant, intial),
+
+  syncMaster: (): Promise<SyncSucess> => ipcRenderer.invoke('user-sync:syncMaster'),
+
   syncRoutes: (plant: string, org: string, branch: string): Promise<SyncSucess> =>
     ipcRenderer.invoke('route-sync:syncRoutes', plant, org, branch),
 

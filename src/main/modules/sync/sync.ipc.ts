@@ -18,6 +18,7 @@ export function registerSyncIpc(): void {
   ipcMain.handle('user-sync:syncUser', (_event, plant: string, intial: string) =>
     userService.saveUsers(plant, intial)
   )
+  ipcMain.handle('user-sync:syncMaster', (_event) => userService.saveMaster())
   ipcMain.handle('route-sync:syncRoutes', (_event, plant: string, org: string, branch: string) =>
     routeService.saveRoutes(plant, org, branch)
   )

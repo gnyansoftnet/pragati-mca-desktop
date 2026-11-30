@@ -65,52 +65,54 @@ export class ReportRepo implements IReportRepo {
   ): Promise<RejectionReportPagedRows> {
     let where = 'WHERE rm.d_flag = 0'
     const params: (string | number)[] = []
-
     if (date && date.trim() !== '') {
-      if (!DATE_RE.test(date)) {
+      const trimmedDate = date.trim()
+      if (!DATE_RE.test(trimmedDate)) {
         throw new Error('Invalid date format. Use YYYY-MM-DD.')
       }
-      where += ` AND rm.created_at = ?`
-      params.push(date)
+      where += ` AND rm.created_at >= ? AND rm.created_at < DATE_ADD(?, INTERVAL 1 DAY)`
+      params.push(trimmedDate, trimmedDate)
     }
     if (shift !== undefined && shift !== null && shift > 0) {
       where += ` AND rm.shift = ?`
-      params.push(shift)
+      params.push(String(shift))
     }
-    if (routeCode !== undefined && routeCode !== null) {
+    if (routeCode && routeCode.trim() !== '') {
       where += ` AND rm.route = ?`
-      params.push(routeCode)
+      params.push(routeCode.trim())
     }
-    if (vendorCode !== undefined && vendorCode !== null) {
+    if (vendorCode && vendorCode.trim() !== '') {
       where += ` AND rm.dsk_code = ?`
-      params.push(vendorCode)
+      params.push(vendorCode.trim())
     }
-
     if (search && search.trim() !== '') {
+      const escapedSearch = search.trim().replace(/[\\%_]/g, '\\$&')
+      const like = `%${escapedSearch}%`
       where += ` AND (rm.rejection_code LIKE ? OR rm.dsk_name LIKE ? OR rm.route LIKE ? OR rm.dsk_code LIKE ?)`
-      const like = `%${search.trim()}%`
       params.push(like, like, like, like)
     }
+    const safeLimit = Number.isFinite(limit) ? Math.max(0, Math.trunc(limit)) : 50
+    const safeOffset = Number.isFinite(offset) ? Math.max(0, Math.trunc(offset)) : 0
     const [[countRows], [rows]] = await Promise.all([
       db.query<CountRow[]>(
         `SELECT COUNT(*) AS total
-          FROM rejection_milk rm
-          ${where}`,
+         FROM rejection_milk rm
+         ${where}`,
         params
       ),
       db.query<RejectionReportRow[]>(
         `SELECT rm.*,
-                 r.route_name,
-                 v.dsk_name,
-                 sh.shift_name
-          FROM rejection_milk rm
-          LEFT JOIN route r        ON r.route_code = rm.route
-          LEFT JOIN vendor v       ON v.dsk_code   = rm.dsk_code
-          LEFT JOIN shift sh       ON sh.id        = rm.shift
-          ${where}
-          ORDER BY rm.id ASC
-          LIMIT ? OFFSET ?`,
-        [...params, limit, offset]
+              r.route_name,
+              v.dsk_name AS vendor_dsk_name,
+              sh.shift_name
+         FROM rejection_milk rm
+         LEFT JOIN route r   ON r.route_code = rm.route
+         LEFT JOIN vendor v  ON v.dsk_code   = rm.dsk_code
+         LEFT JOIN shift sh  ON sh.id        = rm.shift
+         ${where}
+         ORDER BY rm.id ASC
+         LIMIT ? OFFSET ?`,
+        [...params, safeLimit, safeOffset]
       )
     ])
     return { rows, total: Number(countRows[0]?.total ?? 0) }

@@ -7,6 +7,7 @@ import { AppError, DatabaseError, ExternalApiError } from '../../../../utils/app
 import { SyncSucess } from '@shared/dtos/sync-success.dto'
 import type { IUserSyncRepo } from '../../repo/i-user-sync.repo'
 import { TOKENS } from '../../../../core/di/token'
+import { MasterDataApiResponse, MasterDataDto } from '../../dto/master.dto'
 
 @injectable()
 export class UserSyncService implements IUserSyncService {
@@ -15,6 +16,29 @@ export class UserSyncService implements IUserSyncService {
     @inject(TOKENS.UserSyncRepo)
     private readonly userSyncRepo: IUserSyncRepo
   ) {}
+  async saveMaster(): Promise<SyncSucess> {
+    try {
+      const users: MasterDataDto = await this.syncDownMaster()
+      const row = await this.userSyncRepo.saveMaster(users)
+      return {
+        success: Number(row.success),
+        message: row.message,
+        total: Number(row.total)
+      }
+    } catch (error) {
+      if (error instanceof AppError) throw error
+      throw new DatabaseError('Failed to save master', { cause: error })
+    }
+  }
+
+  async syncDownMaster(): Promise<MasterDataDto> {
+    const { data } = await this.api.http.get<MasterDataApiResponse>(Url.master)
+
+    if (!data?.success) {
+      throw new ExternalApiError(`User API failed: ${data?.message ?? 'Unknown error'}`)
+    }
+    return data.data
+  }
 
   async saveUsers(plant: string, intial: string): Promise<SyncSucess> {
     try {
@@ -38,7 +62,7 @@ export class UserSyncService implements IUserSyncService {
         intial
       }
     })
-  
+
     if (!data?.success) {
       throw new ExternalApiError(`User API failed: ${data?.message ?? 'Unknown error'}`)
     }
