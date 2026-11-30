@@ -77,7 +77,7 @@ export const TopbarMachineBadges: React.FC = () => {
   return (
     <div className="flex items-center gap-1.5 sm:gap-2 select-none" ref={containerRef}>
       {/* Weight Scale Dropdown */}
-      {hasWeightAccess && (
+      {/* {hasWeightAccess && ( */}
         <div className="relative">
           <button
             type="button"
@@ -156,10 +156,10 @@ export const TopbarMachineBadges: React.FC = () => {
             </div>
           )}
         </div>
-      )}
+      {/* )} */}
 
       {/* Milk Analyzers Dropdown (All 4 Machines) */}
-      {hasAnalyzeAccess && (
+      {/* {hasAnalyzeAccess && ( */}
         <div className="relative">
           <button
             type="button"
@@ -251,7 +251,7 @@ export const TopbarMachineBadges: React.FC = () => {
             </div>
           )}
         </div>
-      )}
+      {/* )} */}
     </div>
   )
 }

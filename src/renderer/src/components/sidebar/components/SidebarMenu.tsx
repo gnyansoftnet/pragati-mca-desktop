@@ -62,12 +62,17 @@ export const SidebarMenu: React.FC<SidebarMenuProps> = ({ isCollapsed, onCloseMo
     onCloseMobile()
   }
 
+  const orderedMenus = [
+    ...menus.filter((item) => !item.children || item.children.length === 0),
+    ...menus.filter((item) => item.children && item.children.length > 0)
+  ]
+
   return (
     <div className="flex-1 overflow-y-scroll px-3 py-4 space-y-1.5 scrollbar-thin scrollbar-thumb-slate-200">
-      {menus.length === 0 ? (
+      {orderedMenus.length === 0 ? (
         <div className="p-4 text-center text-xs text-slate-800">Loading menus...</div>
       ) : (
-        menus.map((item) => {
+        orderedMenus.map((item) => {
           const target = item.path.startsWith('/admin') ? item.path : `/admin${item.path}`
           const isDirectActive =
             location.pathname === target ||
