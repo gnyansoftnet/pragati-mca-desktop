@@ -241,7 +241,8 @@ export const Analyzed: React.FC = () => {
               </div>
               <h3 className="text-lg font-bold text-slate-800 mb-2">Sync to Server</h3>
               <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                This will upload procurement data to the central cloud server. Are you sure! Want to proceed?
+                This will upload procurement data to the central cloud server. Are you sure! Want to
+                proceed?
               </p>
 
               {/* Current Context Badges */}
@@ -375,6 +376,7 @@ export const Analyzed: React.FC = () => {
                 <th className="py-2 px-2 whitespace-nowrap">FAT (%)</th>
                 <th className="py-2 px-2 whitespace-nowrap">SNF (%)</th>
                 <th className="py-2 px-2 whitespace-nowrap">CLR (%)</th>
+                <th className="py-2 px-2 whitespace-nowrap">IsAnalayzed</th>
                 <th className="py-2 px-2 whitespace-nowrap text-center">Status</th>
               </tr>
             </thead>
@@ -462,15 +464,17 @@ export const Analyzed: React.FC = () => {
                     </td>
                     <td className="py-2 px-2 font-bold text-slate-800">{item.clr}</td>
                     <td className="py-2 px-2 text-center">
-                      {/* <span
+                      <span
                         className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
                           Number(item.isAnalyse) === 1
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                            : 'bg-amber-50 text-amber-700 border-amber-200'
+                            ? 'bg-purple-50 text-purple-600 border-purple-200'
+                            : 'bg-red-50 text-red-700 border-red-200'
                         }`}
                       >
-                        {Number(item.isAnalyse) === 1 ? 'Analyzed' : 'Pending'}
-                      </span> */}
+                        {Number(item.isAnalyse) === 1 ? 'Yes' : 'No'}
+                      </span>
+                    </td>
+                    <td className="py-2 px-2 text-center">
                       <span
                         className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
                           item.syncStatus === 'synced' || item.syncStatus === '1'

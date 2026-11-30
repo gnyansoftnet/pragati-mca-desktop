@@ -249,7 +249,6 @@ export const DashboardPage: React.FC = () => {
     fetchRejectedCollections()
   }, [])
 
-
   // Debounced search / pagination / tab switch
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -535,6 +534,8 @@ export const DashboardPage: React.FC = () => {
                   <th className="py-2.5 px-2 whitespace-nowrap">SNF (%)</th>
                   <th className="py-2.5 px-2 whitespace-nowrap">CLR (%)</th>
                   <th className="py-2.5 px-2 whitespace-nowrap">Tipping Time</th>
+                  <th className="py-2.5 px-2 whitespace-nowrap">Entry</th>
+                  <th className="py-2.5 px-2 whitespace-nowrap">IsAnalayzed</th>
                   <th className="py-2.5 px-2 whitespace-nowrap text-center">Status</th>
                 </tr>
               </thead>
@@ -572,19 +573,21 @@ export const DashboardPage: React.FC = () => {
                       <td className="py-2 px-2">
                         <span
                           className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
-                            String(item.milkType).toLowerCase() === 'cow'
+                            String(item.milkTypeName).toLowerCase() === 'cow'
                               ? 'bg-amber-50 text-amber-700 border-amber-200'
-                              : String(item.milkType).toLowerCase() === 'buffalo'
+                              : String(item.milkTypeName).toLowerCase() === 'buffalo'
                                 ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
-                                : String(item.milkType).toLowerCase() === 'mixed'
+                                : String(item.milkTypeName).toLowerCase() === 'mixed'
                                   ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                   : 'bg-gray-50 text-gray-700 border-gray-200'
                           }`}
                         >
-                          {item.milkType}
+                          {item.milkTypeName}
                         </span>
                       </td>
-                      <td className="py-2 px-2 font-semibold text-primary">{item.milkStatus}</td>
+                      <td className="py-2 px-2 font-semibold text-primary">
+                        {item.milkStatus}. {item.milkStatusName}
+                      </td>
                       <td className="py-2 px-2 font-semibold text-primary">{item.noOfCans}</td>
                       <td className="py-2 px-2 font-bold text-emerald-600">
                         {Number(item.grossWeight).toFixed(1)}
@@ -606,12 +609,47 @@ export const DashboardPage: React.FC = () => {
                       <td className="py-2 px-2 text-center">
                         <span
                           className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                            String(item.entry).toLowerCase() === 'manual'
+                              ? 'bg-rose-50 text-rose-700 border-amber-200'
+                              : String(item.entry).toLowerCase() === 'machine'
+                                ? 'bg-sky-50 text-sky-700 border-emerald-200'
+                                : 'bg-gray-50 text-gray-700 border-gray-200'
+                          }`}
+                        >
+                          {item.entry}
+                        </span>
+                      </td>
+                      <td className="py-2 px-2 text-center">
+                        <span
+                          className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                            Number(item.isAnalyse) === 1
+                              ? 'bg-purple-50 text-purple-600 border-purple-200'
+                              : 'bg-red-50 text-red-700 border-red-200'
+                          }`}
+                        >
+                          {Number(item.isAnalyse) === 1 ? 'Yes' : 'No'}
+                        </span>
+                      </td>
+                      <td className="py-2 px-2 text-center">
+                        {/* <span
+                          className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
                             Number(item.isAnalyse) === 1
                               ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                               : 'bg-amber-50 text-amber-700 border-amber-200'
                           }`}
                         >
                           {Number(item.isAnalyse) === 1 ? 'Analyzed' : 'Pending'}
+                        </span> */}
+                        <span
+                          className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                            item.syncStatus === 'synced' || item.syncStatus === '1'
+                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              : 'bg-amber-50 text-amber-700 border-amber-200'
+                          }`}
+                        >
+                          {item.syncStatus === 'synced' || item.syncStatus === '1'
+                            ? 'Synced'
+                            : 'Pending'}
                         </span>
                       </td>
                     </tr>
