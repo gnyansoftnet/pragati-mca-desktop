@@ -110,8 +110,7 @@ export const Rejection: React.FC = () => {
       // Ensure 'Others' option is present in the list
       const hasOthers = options.some(
         (opt) =>
-          opt.value.trim().toLowerCase() === 'others' ||
-          opt.value.trim().toLowerCase() === 'other'
+          opt.value.trim().toLowerCase() === 'others' || opt.value.trim().toLowerCase() === 'other'
       )
       if (!hasOthers) {
         options.push({ value: 'Others', label: 'Others' })
@@ -213,7 +212,9 @@ export const Rejection: React.FC = () => {
     setSelectedReason(val)
     if (val.trim().toLowerCase() === 'others' || val.trim().toLowerCase() === 'other') {
       setTimeout(() => {
-        const reasonForInput = document.getElementById('reason-for-input') as HTMLInputElement | null
+        const reasonForInput = document.getElementById(
+          'reason-for-input'
+        ) as HTMLInputElement | null
         reasonForInput?.focus()
       }, 80)
     } else {
@@ -265,7 +266,9 @@ export const Rejection: React.FC = () => {
           approxInput.select?.()
         }
       } else if (key === 's') {
-        const reasonInput = document.getElementById('reason-select-input') as HTMLInputElement | null
+        const reasonInput = document.getElementById(
+          'reason-select-input'
+        ) as HTMLInputElement | null
         if (reasonInput && (e.altKey || document.activeElement !== reasonInput)) {
           e.preventDefault()
           reasonInput.focus()
@@ -397,11 +400,12 @@ export const Rejection: React.FC = () => {
   }
 
   useEffect(() => {
+    if (!shift) return ()=> {}
     const timer = setTimeout(() => {
-      fetchPaginatedRejections(1, pageSize, searchQuery)
+      fetchPaginatedRejections(1, pageSize, searchQuery, shift)
     }, 300)
     return () => clearTimeout(timer)
-  }, [searchQuery, pageSize])
+  }, [searchQuery, pageSize, shift])
 
   const handleSaveRejection = async (): Promise<void> => {
     // Validation
@@ -477,7 +481,7 @@ export const Rejection: React.FC = () => {
       await api.rejection.saveMilkRejection(payload)
 
       toast.success('Milk rejection saved successfully!')
-      fetchPaginatedRejections()
+      fetchPaginatedRejections(1, pageSize, searchQuery, shift)
       // Reset entry fields after save
       setSelectedVendor('')
       setSupervisor('')
@@ -489,7 +493,7 @@ export const Rejection: React.FC = () => {
       console.error('Failed to save milk rejection:', error)
       toast.error(error?.message || 'Failed to save milk rejection.')
     } finally {
-      fetchPaginatedRejections()
+      fetchPaginatedRejections(1, pageSize, searchQuery, shift)
       setLoadingSave(false)
     }
   }
@@ -556,7 +560,9 @@ export const Rejection: React.FC = () => {
               <label className="text-xs font-semibold text-slate-700 flex items-center justify-between">
                 <span>
                   <u>R</u>outes <span className="text-rose-500">*</span>{' '}
-                  {loadingRoutes && <span className="text-slate-400 font-normal">(Loading...)</span>}
+                  {loadingRoutes && (
+                    <span className="text-slate-400 font-normal">(Loading...)</span>
+                  )}
                 </span>
               </label>
               <CustomForm.CustomSelectSearchField
@@ -576,7 +582,9 @@ export const Rejection: React.FC = () => {
               <label className="text-xs font-semibold text-slate-700 flex items-center justify-between">
                 <span>
                   <u>D</u>SK Name <span className="text-rose-500">*</span>{' '}
-                  {loadingVendors && <span className="text-slate-400 font-normal">(Loading...)</span>}
+                  {loadingVendors && (
+                    <span className="text-slate-400 font-normal">(Loading...)</span>
+                  )}
                 </span>
               </label>
               <CustomForm.CustomSelectSearchField
@@ -641,7 +649,7 @@ export const Rejection: React.FC = () => {
                 maxLength={2}
                 placeholder="e.g. 1"
                 tabIndex={4}
-                className='font-bold text-slate-800'
+                className="font-bold text-slate-800"
               />
             </div>
 
@@ -675,7 +683,7 @@ export const Rejection: React.FC = () => {
                 }}
                 placeholder="e.g. 4.5"
                 tabIndex={5}
-                className='font-bold text-slate-800 '
+                className="font-bold text-slate-800 "
               />
             </div>
           </div>
@@ -686,7 +694,9 @@ export const Rejection: React.FC = () => {
               <label className="text-xs font-semibold text-slate-700 flex items-center justify-between">
                 <span>
                   <u>S</u>elect Reason <span className="text-rose-500">*</span>{' '}
-                  {loadingReasons && <span className="text-slate-400 font-normal">(Loading...)</span>}
+                  {loadingReasons && (
+                    <span className="text-slate-400 font-normal">(Loading...)</span>
+                  )}
                 </span>
               </label>
               <CustomForm.CustomSelectSearchField
@@ -709,7 +719,6 @@ export const Rejection: React.FC = () => {
                 options={reasonOptions}
                 disabled={loadingReasons}
                 tabIndex={6}
-                
               />
             </div>
 
