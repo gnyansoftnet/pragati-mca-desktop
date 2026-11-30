@@ -2038,10 +2038,8 @@ export const ProcurementCollection: React.FC = () => {
             {/* Dynamic Routes Dropdown (tabIndex: 6) */}
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-700">
-                  <u>R</u>outes Name<span className="text-rose-500">*</span>{' '}
-                  {loadingRoutes && (
-                    <span className="text-slate-400 font-normal">(Loading...)</span>
-                  )}
+                <u>R</u>outes Name<span className="text-rose-500">*</span>{' '}
+                {loadingRoutes && <span className="text-slate-400 font-normal">(Loading...)</span>}
               </label>
               <CustomForm.CustomSelectSearchField
                 name="route"
@@ -2082,7 +2080,7 @@ export const ProcurementCollection: React.FC = () => {
             </div>
 
             {/* Number of Cans (tabIndex: 8) */}
-            
+
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-700">
                 No. of <u>C</u>ans <span className="text-rose-500">*</span>
@@ -2103,7 +2101,7 @@ export const ProcurementCollection: React.FC = () => {
                 onKeyDown={handleNoOfCansKeyDown}
                 placeholder="e.g. 4"
                 tabIndex={8}
-                className='font-bold text-slate-800 '
+                className="font-bold text-slate-800 "
               />
               <p className="text-xs font-semibold text-slate-700">
                 Total no. cans: <span className="text-primary font-bold">{routeTotalCans}</span>
@@ -2210,76 +2208,81 @@ export const ProcurementCollection: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-xs">
-              {entries.map((item, index) => (
-                <tr key={item.id ?? index} className="hover:bg-slate-50/70 transition">
-                  <td className="py-2 px-2 font-semibold text-primary">{item.sampleCode}</td>
-                  <td className="py-2 px-2 font-semibold text-primary">
-                    {item.sampleDate
-                      ? (() => {
-                          const d = new Date(item.sampleDate)
-                          return isNaN(d.getTime())
-                            ? String(item.sampleDate)
-                            : d.toLocaleDateString('en-GB', {
-                                day: '2-digit',
-                                month: '2-digit',
-                                year: '2-digit'
-                              })
-                        })()
-                      : ''}
-                  </td>
-                  {/* <td className="py-2 px-2 font-semibold text-slate-800">{item.shift}</td> */}
-                  <td className="py-2 px-2">
-                    <span
-                      className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
-                        String(item.shiftName) === 'morning'
-                          ? 'bg-orange-50 text-orange-500 border-orange-200'
-                          : String(item.shiftName) === 'evening'
-                            ? 'bg-sky-50 text-sky-500 border-sky-200'
-                            : 'bg-rose-50 text-rose-700 border-rose-200'
-                      }`}
-                    >
-                      {String(item.shiftName) === 'morning'
-                        ? 'Morning'
-                        : String(item.shiftName) === 'evening'
-                          ? 'Evening'
-                          : item.shiftName || `Shift ${item.shiftName}`}
-                    </span>
-                  </td>
-                  <td className="py-2 px-2 font-semibold text-slate-800">{item.plant}</td>
-                  <td className="py-2 px-2 font-semibold text-primary max-w-40 truncate">
-                    {item.rootName}
-                  </td>
-                  <td className="py-2 px-2 font-semibold whitespace-nowrap text-primary">
-                    {item.vendorCode} - {item.dskName}
-                  </td>
-                  <td className="py-2 px-2 font-bold text-slate-900">{item.weightSystem}</td>
+              {entries.map((item, index) => {
+                const isMachine = item.entry === 'machine'
 
-                  <td className="py-2 px-2 font-semibold text-primary">{item.canType}</td>
-                  <td className="py-2 px-2">
-                    <span
-                      className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
-                        String(item.milkTypeName).toLowerCase() === 'cow'
-                          ? 'bg-amber-50 text-amber-700 border-amber-200'
-                          : String(item.milkTypeName).toLowerCase() === 'buffalo'
-                            ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
-                            : String(item.milkTypeName).toLowerCase() === 'mixed'
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                              : 'bg-gray-50 text-gray-700 border-gray-200'
-                      }`}
-                    >
-                      {item.milkTypeName}
-                    </span>
-                  </td>
-                  <td className="py-2 px-2 font-semibold text-primary">
-                    {item.milkStatus}. {item.milkStatusName}
-                  </td>
-                  <td className="py-2 px-2 font-semibold text-primary">{item.noOfCans}</td>
-                  <td className="py-2 px-2 font-bold text-emerald-600">{item.netWeight}</td>
-                  <td className="py-2 px-2 font-bold text-emerald-600">{item.netWeight}</td>
-                  <td className="py-2 px-2 font-bold text-emerald-600">{item.netWeight}</td>
-                  <td className="py-2 px-2 font-semibold text-primary">{item.tipingTime}</td>
-                </tr>
-              ))}
+                if (!isMachine) return null
+                return (
+                  <tr key={item.id ?? index} className="hover:bg-slate-50/70 transition">
+                    <td className="py-2 px-2 font-semibold text-primary">{item.sampleCode}</td>
+                    <td className="py-2 px-2 font-semibold text-primary">
+                      {item.sampleDate
+                        ? (() => {
+                            const d = new Date(item.sampleDate)
+                            return isNaN(d.getTime())
+                              ? String(item.sampleDate)
+                              : d.toLocaleDateString('en-GB', {
+                                  day: '2-digit',
+                                  month: '2-digit',
+                                  year: '2-digit'
+                                })
+                          })()
+                        : ''}
+                    </td>
+                    {/* <td className="py-2 px-2 font-semibold text-slate-800">{item.shift}</td> */}
+                    <td className="py-2 px-2">
+                      <span
+                        className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                          String(item.shiftName) === 'morning'
+                            ? 'bg-orange-50 text-orange-500 border-orange-200'
+                            : String(item.shiftName) === 'evening'
+                              ? 'bg-sky-50 text-sky-500 border-sky-200'
+                              : 'bg-rose-50 text-rose-700 border-rose-200'
+                        }`}
+                      >
+                        {String(item.shiftName) === 'morning'
+                          ? 'Morning'
+                          : String(item.shiftName) === 'evening'
+                            ? 'Evening'
+                            : item.shiftName || `Shift ${item.shiftName}`}
+                      </span>
+                    </td>
+                    <td className="py-2 px-2 font-semibold text-slate-800">{item.plant}</td>
+                    <td className="py-2 px-2 font-semibold text-primary max-w-40 truncate">
+                      {item.rootName}
+                    </td>
+                    <td className="py-2 px-2 font-semibold whitespace-nowrap text-primary">
+                      {item.vendorCode} - {item.dskName}
+                    </td>
+                    <td className="py-2 px-2 font-bold text-slate-900">{item.weightSystem}</td>
+
+                    <td className="py-2 px-2 font-semibold text-primary">{item.canType}</td>
+                    <td className="py-2 px-2">
+                      <span
+                        className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                          String(item.milkTypeName).toLowerCase() === 'cow'
+                            ? 'bg-amber-50 text-amber-700 border-amber-200'
+                            : String(item.milkTypeName).toLowerCase() === 'buffalo'
+                              ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                              : String(item.milkTypeName).toLowerCase() === 'mixed'
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                : 'bg-gray-50 text-gray-700 border-gray-200'
+                        }`}
+                      >
+                        {item.milkTypeName}
+                      </span>
+                    </td>
+                    <td className="py-2 px-2 font-semibold text-primary">
+                      {item.milkStatus}. {item.milkStatusName}
+                    </td>
+                    <td className="py-2 px-2 font-semibold text-primary">{item.noOfCans}</td>
+                    <td className="py-2 px-2 font-bold text-emerald-600">{item.netWeight}</td>
+                    <td className="py-2 px-2 font-bold text-emerald-600">{item.netWeight}</td>
+                    <td className="py-2 px-2 font-bold text-emerald-600">{item.netWeight}</td>
+                    <td className="py-2 px-2 font-semibold text-primary">{item.tipingTime}</td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </div>

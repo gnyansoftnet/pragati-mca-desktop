@@ -529,9 +529,7 @@
 // }
 
 // export default TruckReport
-
-
-import React, { useState, useEffect, useMemo, useRef } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import {
   FileSpreadsheet,
   FileDown,
@@ -544,6 +542,8 @@ import autoTable from 'jspdf-autotable'
 import PageBreadcrumb from '@renderer/components/breadcrumbs/PageBreadcrumb'
 import CustomForm from '@renderer/components/customform/CustomForm'
 import Button1 from '@renderer/components/buttons/Button1'
+import TableToolbar from '@renderer/components/table/TableToolbar'
+import TablePagination from '@renderer/components/table/TablePagination'
 import { useAuth } from '@renderer/context/AuthContext'
 import { useShift } from '@renderer/hooks/useShift'
 import { MilkCollectionDto } from '@shared/dtos/milk-collection/milk-collection.dto'
@@ -557,7 +557,7 @@ interface SelectOption {
 
 export const TruckReport: React.FC = () => {
   const { user } = useAuth()
-  const { shiftOptions, currentShiftId, loadingShifts, getShiftLabel } = useShift(user?.plant)
+  const { shiftOptions, loadingShifts, getShiftLabel } = useShift(user?.plant)
 
   const shiftOptionsWithAll: SelectOption[] = [{ value: '', label: 'All Shifts' }, ...shiftOptions]
 
@@ -604,8 +604,17 @@ export const TruckReport: React.FC = () => {
   const [reportData, setReportData] = useState<MilkCollectionDto[]>([])
   const [loading, setLoading] = useState<boolean>(false)
 
-  // Track if initial load has already occurred
-  const initialLoadedRef = useRef<boolean>(false)
+  // Pagination & Search states
+  const [pageSize, setPageSize] = useState<number | 'all'>(10)
+  const [searchQuery, setSearchQuery] = useState<string>('')
+  const [pagination, setPagination] = useState({
+    page: 1,
+    limit: 10,
+    total: 0,
+    totalPages: 1,
+    hasNextPage: false,
+    hasPrevPage: false
+  })
 
   // 1. Fetch Routes on Component Mount
   const fetchRoutes = async (): Promise<void> => {
@@ -678,8 +687,11 @@ export const TruckReport: React.FC = () => {
 
   // 3. Fetch Truck Sheet Report from API
   const fetchTruckReport = async (
-    selectedDate: string,
-    selectedShift: string,
+    pageNo = pagination.page,
+    limitVal = pageSize,
+    searchVal = searchQuery,
+    selectedDate = appliedDate,
+    selectedShift = appliedShift,
     selectedRoute = appliedRouteCode,
     selectedVendor = appliedVendorCode
   ): Promise<void> => {
@@ -691,17 +703,18 @@ export const TruckReport: React.FC = () => {
           : undefined
       const routeVal = selectedRoute?.trim() || undefined
       const vendorVal = selectedVendor?.trim() || undefined
+      const actualLimit = limitVal === 'all' ? 1000000000 : limitVal
 
       if (typeof window !== 'undefined' && window.api?.getTruckSheetReport) {
         const response = await window.api.getTruckSheetReport(
           {
-            page: 1,
-            limit: 1000000,
-            search: ''
+            page: pageNo,
+            limit: actualLimit,
+            search: searchVal.trim()
           },
           shiftNum,
           selectedDate,
-          0, // Standard / tipping collection records
+          undefined,
           routeVal,
           vendorVal
         )
@@ -713,10 +726,10 @@ export const TruckReport: React.FC = () => {
               ? (response as any)
               : []
           setReportData(list)
-          setAppliedDate(selectedDate)
-          setAppliedShift(selectedShift)
-          setAppliedRouteCode(selectedRoute)
-          setAppliedVendorCode(selectedVendor)
+
+          if (response.pagination) {
+            setPagination(response.pagination)
+          }
         }
       } else {
         toast.error('getTruckSheetReport API is not available on window.api')
@@ -729,31 +742,35 @@ export const TruckReport: React.FC = () => {
     }
   }
 
-  // Automatically fetch report on initial mount once shifts are resolved
-  useEffect(() => {
-    if (!initialLoadedRef.current) {
-      initialLoadedRef.current = true
-      setShift('')
-      setAppliedShift('')
-      fetchTruckReport(date, '', '', '')
-    } else if (!loadingShifts && !initialLoadedRef.current && shiftOptions.length > 0) {
-      initialLoadedRef.current = true
-      const fallback = shiftOptions[0].value
-      setShift(fallback)
-      setAppliedShift(fallback)
-      fetchTruckReport(date, fallback, '', '')
-    }
-  }, [loadingShifts, shiftOptions])
-
-  // Handle Search submit
+  // Handle Search submit from filter bar
   const handleSubmitFilter = (e?: React.FormEvent) => {
     if (e) e.preventDefault()
+    if (!date) {
+      toast.warn('Please select a date.')
+      return
+    }
     setAppliedDate(date)
     setAppliedShift(shift)
     setAppliedRouteCode(routeCode)
     setAppliedVendorCode(vendorCode)
-    fetchTruckReport(date, shift, routeCode, vendorCode)
+    fetchTruckReport(1, pageSize, searchQuery, date, shift, routeCode, vendorCode)
   }
+
+  // Initial load and debounced search / page size / applied filter changes
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchTruckReport(
+        1,
+        pageSize,
+        searchQuery,
+        appliedDate,
+        appliedShift,
+        appliedRouteCode,
+        appliedVendorCode
+      )
+    }, 300)
+    return () => clearTimeout(timer)
+  }, [searchQuery, pageSize, appliedDate, appliedShift, appliedRouteCode, appliedVendorCode])
 
   // Calculate Column Totals & Weighted Averages
   const totals = useMemo(() => {
@@ -1085,6 +1102,15 @@ export const TruckReport: React.FC = () => {
           </div>
         </CustomForm>
 
+        {/* Table Toolbar (Search & Page Size) */}
+        <TableToolbar
+          pageSize={pageSize}
+          onPageSizeChange={(val) => setPageSize(val === 'all' ? 'all' : Number(val))}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          searchPlaceholder="Search route, vendor, trans code..."
+        />
+
         {/* Table View */}
         <div className="overflow-x-auto mt-2">
           <table id="truck-sheet-table" className="w-full text-left border-collapse">
@@ -1176,6 +1202,29 @@ export const TruckReport: React.FC = () => {
             )}
           </table>
         </div>
+
+        {/* Table Pagination */}
+        <TablePagination
+          page={pagination.page}
+          totalPages={pagination.totalPages}
+          totalItems={pagination.total}
+          pageSize={pageSize}
+          hasNextPage={pagination.hasNextPage}
+          hasPrevPage={pagination.hasPrevPage}
+          loading={loading}
+          itemName="records"
+          onPageChange={(newPage) =>
+            fetchTruckReport(
+              newPage,
+              pageSize,
+              searchQuery,
+              appliedDate,
+              appliedShift,
+              appliedRouteCode,
+              appliedVendorCode
+            )
+          }
+        />
       </div>
     </div>
   )

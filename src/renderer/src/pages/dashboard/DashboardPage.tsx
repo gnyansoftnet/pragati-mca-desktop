@@ -181,7 +181,7 @@ export const DashboardPage: React.FC = () => {
         },
         shiftVal ? Number(shiftVal) : undefined,
         todayDate,
-        1
+        undefined
       )
 
       if (response) {
