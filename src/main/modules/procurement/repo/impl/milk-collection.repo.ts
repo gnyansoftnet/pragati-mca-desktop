@@ -50,7 +50,6 @@ export class MilkCollectionRepo implements IMilkCollectionRepo {
      LEFT JOIN milk_type mt   ON mt.id        = m.milk_type
      WHERE m.sample_date = ?
        AND m.shift = ?
-       AND m.is_analyse=0
        AND m.d_flag = 0
      ORDER BY m.id DESC`,
       [date, shift]
