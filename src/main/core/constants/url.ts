@@ -5,6 +5,7 @@ export const Url = {
   transport: '/sap/opu/odata/SAP/ZRMRD_INT_SRV/TruckSheetHeaderSet',
   supervisior: '/api/desktop/getSupervisorsByPlant',
   user: '/api/desktop/getDesktopUsersByPlant',
+  master: '/api/desktop/getMasterData',
   milkCollection: '/api/desktop/saveMilkCollection',
   milkRejection: '/api/desktop/saveMilkRejection'
 } as const
