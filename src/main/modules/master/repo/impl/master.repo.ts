@@ -137,9 +137,23 @@ export class MasterRepo implements IMasterRepo {
       (SELECT COALESCE(SUM(net_weight), 0) FROM milk_collection_details WHERE sample_date = CURDATE() AND d_flag = 0 AND shift=1) AS morning_milk_colle_weight,
       (SELECT COALESCE(SUM(net_weight), 0) FROM milk_collection_details WHERE sample_date = CURDATE() AND d_flag = 0 AND shift=2) AS evening_milk_colle_weight,
        
-      (SELECT COALESCE(SUM(aprox_quantity), 0) FROM rejection_milk WHERE created_at = CURDATE() AND d_flag = 0) AS milk_rej_weight,
-      (SELECT COALESCE(SUM(aprox_quantity), 0) FROM rejection_milk WHERE created_at = CURDATE() AND d_flag = 0 AND shift=1) AS morning_milk_rej_weight,
-      (SELECT COALESCE(SUM(aprox_quantity), 0) FROM rejection_milk WHERE created_at = CURDATE() AND d_flag = 0 AND shift=2) AS evening_milk_rej_weight,
+      (SELECT COALESCE(SUM(CAST(aprox_quantity AS DECIMAL(10, 2))), 0)
+      FROM rejection_milk
+      WHERE created_at >= CURDATE()
+        AND created_at < CURDATE() + INTERVAL 1 DAY
+        AND d_flag = 0) AS milk_rej_weight,
+      (SELECT COALESCE(SUM(CAST(aprox_quantity AS DECIMAL(10, 2))), 0)
+      FROM rejection_milk
+      WHERE created_at >= CURDATE()
+        AND created_at < CURDATE() + INTERVAL 1 DAY
+        AND d_flag = 0
+        AND shift = '1') AS morning_milk_rej_weight,
+      (SELECT COALESCE(SUM(CAST(aprox_quantity AS DECIMAL(10, 2))), 0)
+      FROM rejection_milk
+      WHERE created_at >= CURDATE()
+        AND created_at < CURDATE() + INTERVAL 1 DAY
+        AND d_flag = 0
+        AND shift = '2') AS evening_milk_rej_weight,
 
        (SELECT COUNT(*) FROM milk_collection_details WHERE sample_date = CURDATE() ) AS milk_sample,
        (SELECT COUNT(*) FROM milk_collection_details WHERE sample_date = CURDATE() AND shift=1) AS morning_milk_sample,
