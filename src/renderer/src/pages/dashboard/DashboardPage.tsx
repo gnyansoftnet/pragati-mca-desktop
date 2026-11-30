@@ -86,11 +86,8 @@ export const DashboardPage: React.FC = () => {
   useEffect(() => {
     if (currentShiftId) {
       setShift(currentShiftId)
-      if (activeTab === 'analyzed') {
-        fetchAnalyzedCollections(1, pageSize, searchQuery, currentShiftId)
-      } else {
-        fetchRejectedCollections(1, pageSize, searchQuery, currentShiftId)
-      }
+      fetchAnalyzedCollections(1, pageSize, searchQuery, currentShiftId)
+      fetchRejectedCollections(1, pageSize, searchQuery, currentShiftId)
     }
   }, [currentShiftId])
 
@@ -99,11 +96,8 @@ export const DashboardPage: React.FC = () => {
     const newShift = e?.target ? e.target.value : (e?.value ?? e)
     setShift(newShift)
 
-    if (activeTab === 'analyzed') {
-      fetchAnalyzedCollections(1, pageSize, searchQuery, newShift)
-    } else {
-      fetchRejectedCollections(1, pageSize, searchQuery, newShift)
-    }
+    fetchAnalyzedCollections(1, pageSize, searchQuery, newShift)
+    fetchRejectedCollections(1, pageSize, searchQuery, newShift)
   }
 
   // Search & Page size
@@ -246,16 +240,17 @@ export const DashboardPage: React.FC = () => {
   useEffect(() => {
     fetchDashboardCounts()
     // fetchAnalyzedCollections()
-    fetchRejectedCollections()
+    // fetchRejectedCollections()
   }, [])
 
   // Debounced search / pagination / tab switch
   useEffect(() => {
+    if (!shift) return ()=> {}
     const timer = setTimeout(() => {
       if (activeTab === 'analyzed') {
-        fetchAnalyzedCollections(1, pageSize, searchQuery)
+        fetchAnalyzedCollections(1, pageSize, searchQuery, shift)
       } else {
-        fetchRejectedCollections(1, pageSize, searchQuery)
+        fetchRejectedCollections(1, pageSize, searchQuery, shift)
       }
     }, 300)
     return () => clearTimeout(timer)
@@ -521,7 +516,7 @@ export const DashboardPage: React.FC = () => {
                   <th className="py-2.5 px-2 whitespace-nowrap">Shift</th>
                   <th className="py-2.5 px-2 whitespace-nowrap">Plant</th>
                   <th className="py-2.5 px-2 whitespace-nowrap">Route Name</th>
-                  <th className="py-2.5 px-2 whitespace-nowrap">Vendor Name</th>
+                  <th className="py-2.5 px-2 whitespace-nowrap">DSK Name</th>
                   <th className="py-2.5 px-2 whitespace-nowrap">Weight System</th>
                   <th className="py-2.5 px-2 whitespace-nowrap">Cans Type</th>
                   <th className="py-2.5 px-2 whitespace-nowrap">Milk Type</th>
@@ -567,7 +562,7 @@ export const DashboardPage: React.FC = () => {
                       <td className="py-2 px-2 font-semibold text-primary max-w-36 truncate">
                         {item.rootCode}
                       </td>
-                      <td className="py-2 px-2 font-semibold text-primary">{item.vendorCode}</td>
+                      <td className="py-2 px-2 font-semibold text-primary whitespace-nowrap">{item.vendorCode}- {item.dskName}</td>
                       <td className="py-2 px-2 font-bold text-slate-900">{item.weightSystem}</td>
                       <td className="py-2 px-2 font-semibold text-primary">{item.canType}</td>
                       <td className="py-2 px-2">
