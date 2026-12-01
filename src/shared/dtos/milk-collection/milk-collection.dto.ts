@@ -15,6 +15,8 @@ export interface MilkCollectionDto {
   sampleCode: number
   canType: string
   weightSystem: string
+  canName?: string | null
+  systemList?: string | null
   milkType: string
   milkTypeName?: string | null
   milkStatus: string

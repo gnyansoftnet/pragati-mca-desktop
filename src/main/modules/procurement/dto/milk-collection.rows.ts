@@ -14,6 +14,8 @@ export interface MilkCollectionRow extends RowDataPacket {
   sample_date: string
   sample_code: number
   can_type: string
+  can_name?: string | null
+  system_list?: string | null
   weight_system: string
   milk_type: string
   milk_type_name?: string | null

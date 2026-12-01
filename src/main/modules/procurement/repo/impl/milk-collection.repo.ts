@@ -41,13 +41,18 @@ export class MilkCollectionRepo implements IMilkCollectionRepo {
             v.dsk_name,
             sh.shift_name,
             ms.milk_status AS milk_status_name,
-            mt.milk_type AS milk_type_name
+            mt.milk_type AS milk_type_name,
+            ct.can_name,
+            wsl.system_list
      FROM milk_collection_details m
      LEFT JOIN route r        ON r.route_code = m.root_code
      LEFT JOIN vendor v       ON v.dsk_code   = m.vendor_code
      LEFT JOIN shift sh       ON sh.id        = m.shift
      LEFT JOIN milk_status ms ON ms.id        = m.milk_status
      LEFT JOIN milk_type mt   ON mt.id        = m.milk_type
+     LEFT JOIN cans_type ct   ON ct.id        = m.can_type
+     LEFT JOIN weight_system_list wsl   ON wsl.id = m.weight_system
+    
      WHERE m.sample_date = ?
        AND m.shift = ?
        AND m.d_flag = 0
@@ -101,13 +106,17 @@ export class MilkCollectionRepo implements IMilkCollectionRepo {
               v.dsk_name,
               sh.shift_name,
               ms.milk_status AS milk_status_name,
-              mt.milk_type AS milk_type_name
+              mt.milk_type AS milk_type_name,
+              ct.can_name,
+              wsl.system_list
        FROM milk_collection_details m
        LEFT JOIN route r        ON r.route_code = m.root_code
        LEFT JOIN vendor v       ON v.dsk_code   = m.vendor_code
        LEFT JOIN milk_status ms ON ms.id        = m.milk_status
        LEFT JOIN milk_type mt   ON mt.id        = m.milk_type
        LEFT JOIN shift sh       ON sh.id        = m.shift
+       LEFT JOIN cans_type ct   ON ct.id        = m.can_type
+      LEFT JOIN weight_system_list wsl   ON wsl.id = m.weight_system
        ${where}
        ORDER BY m.id ASC
        LIMIT ? OFFSET ?`,
