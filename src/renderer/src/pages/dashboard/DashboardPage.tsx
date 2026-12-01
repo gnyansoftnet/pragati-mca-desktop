@@ -245,7 +245,7 @@ export const DashboardPage: React.FC = () => {
 
   // Debounced search / pagination / tab switch
   useEffect(() => {
-    if (!shift) return ()=> {}
+    if (!shift) return () => {}
     const timer = setTimeout(() => {
       if (activeTab === 'analyzed') {
         fetchAnalyzedCollections(1, pageSize, searchQuery, shift)
@@ -562,9 +562,11 @@ export const DashboardPage: React.FC = () => {
                       <td className="py-2 px-2 font-semibold text-primary max-w-36 truncate">
                         {item.rootCode}
                       </td>
-                      <td className="py-2 px-2 font-semibold text-primary whitespace-nowrap">{item.vendorCode}- {item.dskName}</td>
-                      <td className="py-2 px-2 font-bold text-slate-900">{item.weightSystem}</td>
-                      <td className="py-2 px-2 font-semibold text-primary">{item.canType}</td>
+                      <td className="py-2 px-2 font-semibold text-primary whitespace-nowrap">
+                        {item.vendorCode}- {item.dskName}
+                      </td>
+                      <td className="py-2 px-2 font-bold text-slate-900">{item.systemList}</td>
+                      <td className="py-2 px-2 font-semibold text-primary">{item.canName}</td>
                       <td className="py-2 px-2">
                         <span
                           className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
