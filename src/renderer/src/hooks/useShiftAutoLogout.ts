@@ -86,7 +86,7 @@ export function useShiftAutoLogout() {
       if (isShiftOver && !isLoggedOutRef.current) {
         isLoggedOutRef.current = true
 
-        toast.warn('Shift time is overed.', {
+        toast.warn('Shift time is over.', {
           toastId: 'shift-ended-auto-logout',
           autoClose: 6000
         })

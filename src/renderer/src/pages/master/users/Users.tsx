@@ -10,7 +10,7 @@ import { useNetwork } from '@renderer/hooks/useNetwork'
 import type { UserResponseDto } from '@shared/dtos/user/user.dto'
 
 export const Users: React.FC = () => {
-  const { user } = useAuth()
+  const { user, logout } = useAuth()
   const { verifyConnection } = useNetwork()
 
   const [showConfirm, setShowConfirm] = useState(false)
@@ -120,6 +120,7 @@ export const Users: React.FC = () => {
         // Refresh users table to display newly synced data
         await fetchPaginatedUsers(1, pageSize, searchQuery)
         await fetchLastSynced()
+        logout();
       } else {
         toast.error(result?.message || 'Failed to sync users from server.')
       }
