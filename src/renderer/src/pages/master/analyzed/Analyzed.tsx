@@ -149,7 +149,12 @@ export const Analyzed: React.FC = () => {
       }
     } catch (error: any) {
       console.error('Failed to sync milk collection:', error)
-      toast.error(error?.message || 'An error occurred while syncing milk collections.')
+      const errorMessage =
+        error?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        error?.message ||
+        'An error occurred while pushing data.'
+
+      toast.error(errorMessage)
     } finally {
       setIsSyncing(false)
     }

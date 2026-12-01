@@ -318,17 +318,12 @@ export const ManualCollection: React.FC = () => {
     try {
       setLoadingWeights(true)
       const response = await window.api.getWeightSystems()
-      const dataList = Array.isArray(response)
-        ? response
-        : Array.isArray((response as any)?.data)
-          ? (response as any).data
-          : []
 
-      const options: SelectOption[] = dataList.map((item: any) => {
-        const rawName = String(item.systemList ?? item.system_list ?? '').trim()
+       const options: SelectOption[] = response.map((item: any) => {
+        const rawName = String(item.systemList ?? '').trim()
         const formattedLabel = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : ''
         return {
-          value: rawName,
+          value: item.id,
           label: formattedLabel
         }
       })
@@ -565,11 +560,6 @@ export const ManualCollection: React.FC = () => {
       )
       const vendorCode = currentVendor?.vendorCode || selectedVendor
 
-      const selectedCan =
-        cans.find((c) => String(c.value) === String(cansType))?.label || cansType || ''
-      const selectedWeight =
-        weights.find((w) => w.value === weightSystem)?.label || weightSystem || ''
-
       const weightNum = Number(Number(weightCans).toFixed(1)) || 0
       const cansNum = Number(noOfCans) || 0
       const fatNum = Number(Number(fat).toFixed(1)) || 0
@@ -582,8 +572,8 @@ export const ManualCollection: React.FC = () => {
         rootCode: rootCode,
         vendorCode: vendorCode,
         shift: Number(shift),
-        canType: selectedCan,
-        weightSystem: selectedWeight,
+        canType: cansType,
+        weightSystem: weightSystem,
         milkType: String(milkType),
         milkStatus: String(milkStatus),
         tipingTime: currentTime,

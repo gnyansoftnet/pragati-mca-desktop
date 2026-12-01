@@ -158,7 +158,13 @@ export const Supervisors: React.FC = () => {
       }
     } catch (error: any) {
       console.error('Failed to sync supervisors:', error)
-      toast.error(error?.message || 'An error occurred while syncing supervisors.')
+      // toast.error(error?.message || 'An error occurred while syncing supervisors.')
+      const errorMessage =
+        error?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        error?.message ||
+        'An error occurred while syncing data.'
+
+      toast.error(errorMessage)
     } finally {
       setIsSyncing(false)
     }

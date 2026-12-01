@@ -1470,21 +1470,22 @@ export const ProcurementCollection: React.FC = () => {
     try {
       setLoadingWeights(true)
       const response = await window.api.getWeightSystems()
-      const dataList = Array.isArray(response)
-        ? response
-        : Array.isArray((response as any)?.data)
-          ? (response as any).data
-          : []
+      // const dataList = Array.isArray(response)
+      //   ? response
+      //   : Array.isArray((response as any)?.data)
+      //     ? (response as any).data
+      //     : []
 
-      const options: SelectOption[] = dataList.map((item: any) => {
-        const rawName = String(item.systemList ?? item.system_list ?? '').trim()
+      const options: SelectOption[] = response.map((item: any) => {
+        const rawName = String(item.systemList ?? '').trim()
         const formattedLabel = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : ''
         return {
-          value: rawName,
+          value: item.id,
           label: formattedLabel
         }
       })
-
+      // console.log('rawName options', options);
+      // console.log('dataList options', options);
       setWeights(options)
 
       // Set default selected option if not already selected
@@ -1775,8 +1776,8 @@ export const ProcurementCollection: React.FC = () => {
 
       const selectedCan =
         cans.find((c) => String(c.value) === String(cansType))?.label || cansType || ''
-      const selectedWeight =
-        weights.find((w) => w.value === weightSystem)?.label || weightSystem || ''
+      // const selectedWeight =
+      //   weights.find((w) => w.value === weightSystem)?.label || weightSystem || ''
       // const selectedMilkType = mtype.find((m) => m.value === milkType)?.label || milkType || ''
       // const selectedMilkStatus =
       //   mstatus.find((m) => String(m.value) === String(milkStatus))?.label || milkStatus || ''
@@ -1790,8 +1791,8 @@ export const ProcurementCollection: React.FC = () => {
         rootCode: rootCode,
         vendorCode: vendorCode,
         shift: Number(shift),
-        canType: selectedCan,
-        weightSystem: selectedWeight,
+        canType: cansType,
+        weightSystem: weightSystem,
         milkType: String(milkType),
         milkStatus: String(milkStatus),
         tipingTime: currentTime,

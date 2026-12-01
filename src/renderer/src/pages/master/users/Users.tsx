@@ -125,7 +125,13 @@ export const Users: React.FC = () => {
       }
     } catch (error: any) {
       console.error('Failed to sync users:', error)
-      toast.error(error?.message || 'An error occurred while syncing users.')
+      // toast.error(error?.message || 'An error occurred while syncing users.')
+      const errorMessage =
+        error?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        error?.message ||
+        'An error occurred while syncing data.'
+
+      toast.error(errorMessage)
     } finally {
       setIsSyncing(false)
     }
