@@ -168,7 +168,13 @@ export const Rejected: React.FC = () => {
       }
     } catch (error: any) {
       console.error('Failed to sync milk rejection:', error)
-      toast.error(error?.message || 'An error occurred while syncing milk rejections.')
+      // toast.error(error?.message || 'An error occurred while syncing milk rejections.')
+      const errorMessage =
+        error?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        error?.message ||
+        'An error occurred while pushing data.'
+
+      toast.error(errorMessage)
     } finally {
       setIsSyncing(false)
     }
@@ -250,16 +256,15 @@ export const Rejected: React.FC = () => {
               </div>
               <h3 className="text-lg font-bold text-slate-800 mb-2">Sync to Server</h3>
               <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                This will upload rejected milk data to the central cloud server. Are you sure! Want to proceed?
+                This will upload rejected milk data to the central cloud server. Are you sure! Want
+                to proceed?
               </p>
 
               {/* Current Context Badges */}
               <div className="mb-6 py-2 px-3 bg-slate-50 rounded-xl text-xs text-slate-600 flex flex-wrap justify-center gap-4">
                 <span>
                   Plant:{' '}
-                  <strong className="text-slate-800">
-                    {user?.plantName || user?.plant }
-                  </strong>
+                  <strong className="text-slate-800">{user?.plantName || user?.plant}</strong>
                 </span>
                 <span>
                   User: <strong className="text-slate-800">{user?.userName || '-'}</strong>
