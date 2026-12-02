@@ -565,8 +565,8 @@ export const DashboardPage: React.FC = () => {
                       <td className="py-2 px-2 font-semibold text-primary whitespace-nowrap">
                         {item.vendorCode}- {item.dskName}
                       </td>
-                      <td className="py-2 px-2 font-bold text-slate-900">{item.systemList}</td>
-                      <td className="py-2 px-2 font-semibold text-primary">{item.canName}</td>
+                      <td className="py-2 px-2 font-bold text-slate-900 capitalize">{item.systemList}</td>
+                      <td className="py-2 px-2 font-semibold text-primary capitalize">{item.canName}</td>
                       <td className="py-2 px-2">
                         <span
                           className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
