@@ -381,6 +381,7 @@ export const Analyzed: React.FC = () => {
                 <th className="py-2 px-2 whitespace-nowrap">FAT (%)</th>
                 <th className="py-2 px-2 whitespace-nowrap">SNF (%)</th>
                 <th className="py-2 px-2 whitespace-nowrap">CLR (%)</th>
+                <th className="py-2.5 px-2 whitespace-nowrap">Entry</th>
                 <th className="py-2 px-2 whitespace-nowrap">IsAnalayzed</th>
                 <th className="py-2 px-2 whitespace-nowrap text-center">Status</th>
               </tr>
@@ -430,8 +431,12 @@ export const Analyzed: React.FC = () => {
                     <td className="py-2 px-2 font-semibold text-primary whitespace-nowrap">
                       {item.dskName}
                     </td>
-                    <td className="py-2 px-2 font-bold text-slate-900">{item.systemList}</td>
-                    <td className="py-2 px-2 font-semibold text-primary">{item.canName}</td>
+                    <td className="py-2 px-2 font-bold text-slate-900 capitalize">
+                      {item.systemList}
+                    </td>
+                    <td className="py-2 px-2 font-semibold text-primary capitalize">
+                      {item.canName}
+                    </td>
                     <td className="py-2 px-2">
                       <span
                         className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
@@ -468,6 +473,19 @@ export const Analyzed: React.FC = () => {
                       {Number(item.snf || 0) > 0 ? `${Number(item.snf).toFixed(1)}%` : '0.0%'}
                     </td>
                     <td className="py-2 px-2 font-bold text-slate-800">{item.clr}</td>
+                    <td className="py-2 px-2 text-center">
+                      <span
+                        className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                          String(item.entry).toLowerCase() === 'manual'
+                            ? 'bg-rose-50 text-rose-700 border-amber-200'
+                            : String(item.entry).toLowerCase() === 'machine'
+                              ? 'bg-sky-50 text-sky-700 border-emerald-200'
+                              : 'bg-gray-50 text-gray-700 border-gray-200'
+                        }`}
+                      >
+                        {item.entry}
+                      </span>
+                    </td>
                     <td className="py-2 px-2 text-center">
                       <span
                         className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
