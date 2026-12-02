@@ -143,6 +143,10 @@ export const LoginPage: React.FC = () => {
 
     // 2. Internet is OK -> proceed with sync
     try {
+      if (Number(trimmedPlant) > 1200) {
+        toast.error('Plant code must not be greater than 1200.')
+        return
+      }
       setIsSyncing(true)
 
       // Step 1: Sync Plant Users
@@ -155,13 +159,15 @@ export const LoginPage: React.FC = () => {
         try {
           const masterRes = await window.api.syncMaster()
           if (masterRes && (masterRes.success === 1 || (masterRes as any).success === true)) {
-            toast.success(masterRes.message || 'Master data synced successfully!')
+            // toast.success(masterRes.message || 'Master data synced successfully!')
           } else if (masterRes?.message) {
             toast.warn(masterRes.message)
           }
         } catch (masterErr: any) {
           console.error('Failed to sync master data:', masterErr)
-          toast.warn(`Users synced, but master data sync failed: ${masterErr?.message || 'Unknown error'}`)
+          toast.warn(
+            `Users synced, but master data sync failed: ${masterErr?.message || 'Unknown error'}`
+          )
         }
 
         setSyncStatus({
