@@ -1812,7 +1812,7 @@ export const ProcurementCollection: React.FC = () => {
         await (window as any).api.saveMilkCollection(payload)
       }
 
-      toast.success('Milk collection saved successfully!')
+      // toast.success('Milk collection saved successfully!')
 
       // Requirement 1: DO NOT clear selectedRoute. Only clear vendor name, cans, and weight.
       setSelectedVendor('')
