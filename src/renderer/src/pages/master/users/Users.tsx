@@ -8,8 +8,10 @@ import TablePagination from '@renderer/components/table/TablePagination'
 import { useAuth } from '@renderer/context/AuthContext'
 import { useNetwork } from '@renderer/hooks/useNetwork'
 import type { UserResponseDto } from '@shared/dtos/user/user.dto'
+import { useNavigate } from 'react-router-dom'
 
 export const Users: React.FC = () => {
+  const navigate = useNavigate()
   const { user, logout } = useAuth()
   const { verifyConnection } = useNetwork()
 
@@ -118,9 +120,10 @@ export const Users: React.FC = () => {
       if (result && result.success === 1) {
         toast.success(result.message || 'Users synced successfully from server!')
         // Refresh users table to display newly synced data
-        await fetchPaginatedUsers(1, pageSize, searchQuery)
-        await fetchLastSynced()
+        // await fetchPaginatedUsers(1, pageSize, searchQuery)
+        // await fetchLastSynced()
         logout();
+        navigate('/')
       } else {
         toast.error(result?.message || 'Failed to sync users from server.')
       }
