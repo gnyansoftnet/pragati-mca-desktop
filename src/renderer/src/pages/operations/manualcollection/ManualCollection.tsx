@@ -262,7 +262,7 @@ export const ManualCollection: React.FC = () => {
           routeInput.focus()
           routeInput.select?.()
         }
-      } else if (key === 'v') {
+      } else if (key === 'd') {
         const vendorInput = document.getElementById(
           'vendor-select-input'
         ) as HTMLInputElement | null
@@ -524,7 +524,7 @@ export const ManualCollection: React.FC = () => {
       return
     }
     if (!selectedVendor) {
-      toast.warn('Please select Vendor Name.')
+      toast.warn('Please select DSK Name.')
       return
     }
     if (!noOfCans || Number(noOfCans) <= 0) {
@@ -843,10 +843,10 @@ export const ManualCollection: React.FC = () => {
               />
             </div>
 
-            {/* Vendor Name (Hotkey: v, tabIndex: 7) */}
+            {/* DSK Name (Hotkey: v, tabIndex: 7) */}
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-700">
-                <u>V</u>endor Name <span className="text-rose-500">*</span>{' '}
+                <u>D</u>SK Name <span className="text-rose-500">*</span>{' '}
                 {loadingVendors && <span className="text-slate-400 font-normal">(Loading...)</span>}
               </label>
               <CustomForm.CustomSelectSearchField
@@ -998,7 +998,7 @@ export const ManualCollection: React.FC = () => {
                 <th className="py-2 px-2 whitespace-nowrap">Shift</th>
                 <th className="py-2 px-2 whitespace-nowrap">Plant Id</th>
                 <th className="py-2 px-2 whitespace-nowrap">Route Name</th>
-                <th className="py-2 px-2 whitespace-nowrap">Vendor Name</th>
+                <th className="py-2 px-2 whitespace-nowrap">DSK Name</th>
                 <th className="py-2 px-2 whitespace-nowrap">Weight System</th>
                 <th className="py-2 px-2 whitespace-nowrap">Cans Type</th>
                 <th className="py-2 px-2 whitespace-nowrap">Milk Type</th>
