@@ -309,6 +309,20 @@ export const ProcurementCollection: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Preserve system and browser shortcuts (Ctrl+C, Ctrl+V, Ctrl+R, etc.)
       if (e.ctrlKey || e.metaKey) return
+      
+      const activeEl = document.activeElement as HTMLElement | null
+      const tagName = activeEl?.tagName
+      const inputType = activeEl instanceof HTMLInputElement ? activeEl.type : ''
+      const isTypingText =
+        tagName === 'TEXTAREA' ||
+        activeEl?.isContentEditable ||
+        (tagName === 'INPUT' &&
+          inputType !== 'number' &&
+          inputType !== 'button' &&
+          inputType !== 'submit')
+      if (isTypingText && !e.altKey) {
+        return // Lets the user type letters freely into search/text inputs
+      }
 
       const key = e.key.toLowerCase()
 

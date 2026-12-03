@@ -228,15 +228,19 @@ export const Rejection: React.FC = () => {
       if (e.ctrlKey || e.metaKey) return
 
 
-      const isTypingReasonSelect = document.activeElement?.id === 'reason-select-input'
-      if (isTypingReasonSelect && !e.altKey) {
-        return // Lets the user type letters freely into reasonFor
+      const activeEl = document.activeElement as HTMLElement | null
+      const tagName = activeEl?.tagName
+      const inputType = activeEl instanceof HTMLInputElement ? activeEl.type : ''
+      const isTypingText =
+        tagName === 'TEXTAREA' ||
+        activeEl?.isContentEditable ||
+        (tagName === 'INPUT' &&
+          inputType !== 'number' &&
+          inputType !== 'button' &&
+          inputType !== 'submit')
+      if (isTypingText && !e.altKey) {
+        return // Lets the user type letters freely into search/text inputs
       }
-      const isTypingReasonFor = document.activeElement?.id === 'reason-for-input'
-      if (isTypingReasonFor && !e.altKey) {
-        return // Lets the user type letters freely into reasonFor
-      }
-
 
 
       const key = e.key.toLowerCase()
