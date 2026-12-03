@@ -143,8 +143,8 @@ export const LoginPage: React.FC = () => {
 
     // 2. Internet is OK -> proceed with sync
     try {
-      if (Number(trimmedPlant) > 1200) {
-        toast.error('Plant code must not be greater than 1200.')
+      if (Number(trimmedPlant) < 1200) {
+        toast.error('Invalid plantId.')
         return
       }
       setIsSyncing(true)
