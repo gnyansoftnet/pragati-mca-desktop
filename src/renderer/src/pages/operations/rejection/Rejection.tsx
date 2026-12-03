@@ -227,10 +227,17 @@ export const Rejection: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey) return
 
+
+      const isTypingReasonSelect = document.activeElement?.id === 'reason-select-input'
+      if (isTypingReasonSelect && !e.altKey) {
+        return // Lets the user type letters freely into reasonFor
+      }
       const isTypingReasonFor = document.activeElement?.id === 'reason-for-input'
       if (isTypingReasonFor && !e.altKey) {
         return // Lets the user type letters freely into reasonFor
       }
+
+
 
       const key = e.key.toLowerCase()
 
@@ -241,7 +248,7 @@ export const Rejection: React.FC = () => {
           routeInput.focus()
           routeInput.select?.()
         }
-      } else if (key === 'v') {
+      } else if (key === 'd') {
         const vendorInput = (document.getElementById('dsk-select-input') ||
           document.getElementById('vendor-select-input')) as HTMLInputElement | null
         if (vendorInput && (e.altKey || document.activeElement !== vendorInput)) {
@@ -418,7 +425,7 @@ export const Rejection: React.FC = () => {
       return
     }
     if (!selectedVendor) {
-      toast.warn('Please select a DSK / Vendor.')
+      toast.warn('Please select a DSK name.')
       return
     }
     if (!shift) {
