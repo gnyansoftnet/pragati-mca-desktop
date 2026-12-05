@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   User,
@@ -60,6 +60,24 @@ export const LoginPage: React.FC = () => {
   useEffect(() => {
     checkUsersExist()
   }, [])
+  const usernameInputRef = useRef<HTMLInputElement | null>(null)
+  const plantCodeInputRef = useRef<HTMLInputElement | null>(null)
+
+  useEffect(() => {
+    if (checkingUsers || showConfirmModal) return
+
+    const timer = setTimeout(() => {
+      if (showSyncInput) {
+        plantCodeInputRef.current?.focus()
+        plantCodeInputRef.current?.select?.()
+      } else if (hasUsers) {
+        usernameInputRef.current?.focus()
+        usernameInputRef.current?.select?.()
+      }
+    }, 50)
+
+    return () => clearTimeout(timer)
+  }, [checkingUsers, showSyncInput, hasUsers, showConfirmModal])
 
   // 1. Triggered on "Submit" click: Opens Confirmation Popup
   const handleOpenConfirm = () => {
@@ -145,6 +163,7 @@ export const LoginPage: React.FC = () => {
     try {
       if (Number(trimmedPlant) < 1200) {
         toast.error('Invalid plantId.')
+        setShowConfirmModal(false)
         return
       }
       setIsSyncing(true)
@@ -153,7 +172,7 @@ export const LoginPage: React.FC = () => {
       const res = await window.api.syncUser(trimmedPlant, initial)
       if (res && res.success === 1) {
         const successMsg = res.message || 'User batch sync completed successfully'
-        toast.success(successMsg)
+        // toast.success(successMsg)
 
         // Step 2: Sync Master Data right after users are synced
         try {
@@ -301,6 +320,7 @@ export const LoginPage: React.FC = () => {
             >
               <User className="w-4 h-4 text-slate-400 shrink-0" />
               <input
+                ref={usernameInputRef}
                 type="text"
                 autoFocus
                 value={username}
@@ -391,6 +411,7 @@ export const LoginPage: React.FC = () => {
 
             <div className="flex items-center gap-2">
               <input
+                ref={plantCodeInputRef}
                 type="text"
                 value={plantCode}
                 disabled={isSyncing}
