@@ -19,9 +19,8 @@ const supervisorsApi = {
     })
   },
 
-
-  syncSupervisors: (plant: string, org: string, branch: string) => {
-    return window.api.syncSupervisors(plant, org, branch)
+  syncSupervisors: (plant: string) => {
+    return window.api.syncSupervisors(plant)
   }
 }
 

@@ -19,8 +19,8 @@ const routesApi = {
     })
   },
 
-  syncRoutes: (plant: string, org: string, branch: string) => {
-    return window.api.syncRoutes(plant, org, branch)
+  syncRoutes: (plant: string) => {
+    return window.api.syncRoutes(plant)
   }
 }
 

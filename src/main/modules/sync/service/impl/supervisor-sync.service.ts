@@ -16,9 +16,9 @@ export class SupervisorSyncService implements ISupervisorSyncService {
     private readonly api: ApiService
   ) {}
 
-  async saveSupervisors(plant: string, org: string, branch: string): Promise<SyncSucess> {
+  async saveSupervisors(plant: string): Promise<SyncSucess> {
     try {
-      const supervisors = await this.syncDownSupervisors(plant, org, branch)
+      const supervisors = await this.syncDownSupervisors(plant)
       if (supervisors.length == 0) {
         throw new ExternalApiError('Supervisor not found')
       }
@@ -34,11 +34,9 @@ export class SupervisorSyncService implements ISupervisorSyncService {
     }
   }
 
-  async syncDownSupervisors(plant: string, org: string, branch: string): Promise<Supervisor[]> {
+  async syncDownSupervisors(plant: string): Promise<Supervisor[]> {
     const { data } = await this.api.http.get<SupervisorListResponse>(Url.supervisior, {
       params: {
-        orgCode: org,
-        branchCode: branch,
         plant: plant
       }
     })

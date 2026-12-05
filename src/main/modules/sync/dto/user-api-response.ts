@@ -34,10 +34,6 @@ export interface UserDto {
   modifiedDate: string
   dFlag: boolean
   plantName: string
-  orgId: number
-  orgCode: string
-  branchId: number
-  branchCode: string
   roleId: number
   roleName: string
   permissions: PermissionDto[]

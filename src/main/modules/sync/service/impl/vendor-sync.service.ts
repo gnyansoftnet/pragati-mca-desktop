@@ -16,11 +16,9 @@ export class VendorSyncService implements IVendorSyncService {
     private readonly api: ApiService
   ) {}
 
-  async syncDownVendors(plant: string, org: string, branch: string): Promise<Vendor[]> {
+  async syncDownVendors(plant: string): Promise<Vendor[]> {
     const { data } = await this.api.http.get<VendorListResponse>(Url.vendor, {
       params: {
-        orgCode: org,
-        branchCode: branch,
         plant: plant
       }
     })
@@ -50,9 +48,9 @@ export class VendorSyncService implements IVendorSyncService {
     }))
   }
 
-  async saveVendors(plant: string, org: string, branch: string): Promise<SyncSucess> {
+  async saveVendors(plant: string): Promise<SyncSucess> {
     try {
-      const vendors = await this.syncDownVendors(plant, org, branch)
+      const vendors = await this.syncDownVendors(plant)
       if (vendors.length == 0) {
         throw new ExternalApiError('no vendor found')
       }

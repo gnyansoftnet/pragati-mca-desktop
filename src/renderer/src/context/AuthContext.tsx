@@ -150,7 +150,6 @@
 //   return context
 // }
 
-
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 import { UserRole } from '../types/auth'
 import { DynamicMenuItem } from '../types/menu'
@@ -184,33 +183,33 @@ const syncMasterDataSilently = async (userData: UserResponseDto): Promise<void> 
     }
 
     const plant = String(userData.plant || '')
-    const org = String(userData.orgCode || '')
-    const branch = String(userData.branchCode || '')
+    // const org = String(userData.orgCode || '')
+    // const branch = String(userData.branchCode || '')
 
     if (!plant) return
 
     // 1. Sync routes
-    if (org && branch && window.api?.syncRoutes) {
+    if (window.api?.syncRoutes) {
       try {
-        await window.api.syncRoutes(plant, org, branch)
+        await window.api.syncRoutes(plant)
       } catch (err) {
         console.warn('Silent sync routes error:', err)
       }
     }
 
     // 2. Sync supervisors
-    if (org && branch && window.api?.syncSupervisors) {
+    if (window.api?.syncSupervisors) {
       try {
-        await window.api.syncSupervisors(plant, org, branch)
+        await window.api.syncSupervisors(plant)
       } catch (err) {
         console.warn('Silent sync supervisors error:', err)
       }
     }
 
     // 3. Sync vendors
-    if (org && branch && window.api?.syncVendors) {
+    if (window.api?.syncVendors) {
       try {
-        await window.api.syncVendors(plant, org, branch)
+        await window.api.syncVendors(plant)
       } catch (err) {
         console.warn('Silent sync vendors error:', err)
       }

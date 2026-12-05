@@ -15,9 +15,9 @@ export class RouteSyncService implements IRouteSyncService {
     private readonly routeSyncRepo: IRouteSyncRepo,
     private readonly api: ApiService
   ) {}
-  async saveRoutes(plant: string, org: string, branch: string): Promise<SyncSucess> {
+  async saveRoutes(plant: string): Promise<SyncSucess> {
     try {
-      const routes = await this.syncDownRoutes(plant, org, branch)
+      const routes = await this.syncDownRoutes(plant)
       if (routes.length == 0) {
         throw new ExternalApiError('no route found')
       }
@@ -33,11 +33,9 @@ export class RouteSyncService implements IRouteSyncService {
     }
   }
 
-  async syncDownRoutes(plant: string, org: string, branch: string): Promise<Route[]> {
+  async syncDownRoutes(plant: string): Promise<Route[]> {
     const { data } = await this.api.http.get<RouteListResponse>(Url.route, {
       params: {
-        orgCode: org,
-        branchCode: branch,
         plant: plant
       }
     })
