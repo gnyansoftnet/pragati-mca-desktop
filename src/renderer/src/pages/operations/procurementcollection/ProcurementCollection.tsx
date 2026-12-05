@@ -20,7 +20,7 @@ interface SelectOption {
 }
 
 // Set to true while testing; set to false in production with real hardware
-const IS_TEST_MODE = false
+const IS_TEST_MODE = true
 // const DEFAULT_TEST_WEIGHT = '25.5'
 
 export const ProcurementCollection: React.FC = () => {

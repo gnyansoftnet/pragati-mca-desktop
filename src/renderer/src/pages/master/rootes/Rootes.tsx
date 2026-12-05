@@ -226,8 +226,8 @@ export const Rootes: React.FC = () => {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
-                <th className="py-2 px-2">Sl no</th>
-                <th className="py-2 px-2">Route Code</th>
+                <th className="py-2 px-2 w-15">Sl no</th>
+                <th className="py-2 px-2 w-25">Route Code</th>
                 <th className="py-2 px-2">Route Name</th>
               </tr>
             </thead>
