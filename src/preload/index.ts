@@ -65,14 +65,14 @@ const api = {
 
   syncMaster: (): Promise<SyncSucess> => ipcRenderer.invoke('user-sync:syncMaster'),
 
-  syncRoutes: (plant: string, org: string, branch: string): Promise<SyncSucess> =>
-    ipcRenderer.invoke('route-sync:syncRoutes', plant, org, branch),
+  syncRoutes: (plant: string): Promise<SyncSucess> =>
+    ipcRenderer.invoke('route-sync:syncRoutes', plant),
 
-  syncVendors: (plant: string, org: string, branch: string): Promise<SyncSucess> =>
-    ipcRenderer.invoke('vendor-sync:syncVendors', plant, org, branch),
+  syncVendors: (plant: string): Promise<SyncSucess> =>
+    ipcRenderer.invoke('vendor-sync:syncVendors', plant),
 
-  syncSupervisors: (plant: string, org: string, branch: string): Promise<SyncSucess> =>
-    ipcRenderer.invoke('supervisor-sync:syncSupervisors', plant, org, branch),
+  syncSupervisors: (plant: string): Promise<SyncSucess> =>
+    ipcRenderer.invoke('supervisor-sync:syncSupervisors', plant),
 
   syncMilkCollection: (date: string, shift: number): Promise<SyncSucess> =>
     ipcRenderer.invoke('procurement-sync:syncMilkCollection', date, shift),

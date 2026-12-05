@@ -52,10 +52,6 @@ export class UserService implements IUserService {
         userCode: user.user_code,
         plant: user.plant,
         role: user.role,
-        orgCode: user.org_code,
-        branchCode: user.branch_code,
-        branchId: user.branch_id,
-        orgId: user.org_id,
         roleId: user.role_id,
         userId: user.user_id
       }

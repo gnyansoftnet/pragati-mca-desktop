@@ -19,8 +19,8 @@ const vendorsApi = {
     }) as unknown as Promise<PaginatedResponse<VendoreResponseDto>>
   },
 
-  syncVendors: (plant: string, org: string, branch: string) => {
-    return window.api.syncVendors(plant, org, branch)
+  syncVendors: (plant: string) => {
+    return window.api.syncVendors(plant)
   }
 }
 

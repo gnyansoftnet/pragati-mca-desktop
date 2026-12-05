@@ -139,15 +139,15 @@ export const Supervisors: React.FC = () => {
     }
     // Extract logged-in user credentials (with safe fallbacks)
     const plant = String(user?.plant)
-    const org = String(user?.orgCode)
-    const branch = String(user?.branchCode)
+    // const org = String(user?.orgCode)
+    // const branch = String(user?.branchCode)
     // console.log('plant', user?.plant)
     // console.log('org', user?.orgCode)
     // console.log('branch', user?.branchCode)
     try {
       setIsSyncing(true)
       setShowConfirm(false)
-      const result = await (window as any).api?.syncSupervisors(plant, org, branch)
+      const result = await (window as any).api?.syncSupervisors(plant)
       if (result && (result.success === 1 || result.success === true)) {
         toast.success(result.message || 'Supervisors synced successfully from server!')
         // Refresh Supervisors table to display newly synced data

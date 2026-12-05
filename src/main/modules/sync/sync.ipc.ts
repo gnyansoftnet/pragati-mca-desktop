@@ -19,20 +19,14 @@ export function registerSyncIpc(): void {
     userService.saveUsers(plant, intial)
   )
   ipcMain.handle('user-sync:syncMaster', (_event) => userService.saveMaster())
-  ipcMain.handle('route-sync:syncRoutes', (_event, plant: string, org: string, branch: string) =>
-    routeService.saveRoutes(plant, org, branch)
+  ipcMain.handle('route-sync:syncRoutes', (_event, plant: string) => routeService.saveRoutes(plant))
+
+  ipcMain.handle('vendor-sync:syncVendors', (_event, plant: string): Promise<SyncSucess> =>
+    vendorService.saveVendors(plant)
   )
 
-  ipcMain.handle(
-    'vendor-sync:syncVendors',
-    (_event, plant: string, org: string, branch: string): Promise<SyncSucess> =>
-      vendorService.saveVendors(plant, org, branch)
-  )
-
-  ipcMain.handle(
-    'supervisor-sync:syncSupervisors',
-    (_event, plant: string, org: string, branch: string): Promise<SyncSucess> =>
-      supervisorService.saveSupervisors(plant, org, branch)
+  ipcMain.handle('supervisor-sync:syncSupervisors', (_event, plant: string): Promise<SyncSucess> =>
+    supervisorService.saveSupervisors(plant)
   )
   ipcMain.handle(
     'procurement-sync:syncMilkCollection',
