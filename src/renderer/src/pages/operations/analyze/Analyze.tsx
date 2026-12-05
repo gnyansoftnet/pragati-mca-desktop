@@ -1378,7 +1378,7 @@ export const Analyze: React.FC = () => {
     <div className="space-y-3">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <PageBreadcrumb
-          title="Analyze"
+          title="Quality Testing"
           //  desc="Test milk samples with connected Milk Analyzer"
         />
 
