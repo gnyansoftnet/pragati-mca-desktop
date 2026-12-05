@@ -248,7 +248,7 @@ export const ManualCollection: React.FC = () => {
     return () => clearInterval(interval)
   }, [])
 
-  // Hotkeys: 'r' for route, 'v' for vendor, 'c' for cans
+  // Hotkeys: 'r' for route, 'd' for vendor, 'c' for cans
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey) return
@@ -333,7 +333,7 @@ export const ManualCollection: React.FC = () => {
       setLoadingWeights(true)
       const response = await window.api.getWeightSystems()
 
-       const options: SelectOption[] = response.map((item: any) => {
+      const options: SelectOption[] = response.map((item: any) => {
         const rawName = String(item.systemList ?? '').trim()
         const formattedLabel = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : ''
         return {
@@ -557,6 +557,16 @@ export const ManualCollection: React.FC = () => {
       toast.warn('Please enter valid SNF.')
       return
     }
+    if (!fat || isNaN(Number(fat)) || Number(fat) < 3.2) {
+      toast.warn('FAT cannot be less than 3.2.')
+      document.getElementById('fat-input')?.focus()
+      return
+    }
+    if (!snf || isNaN(Number(snf)) || Number(snf) < 7.5) {
+      toast.warn('SNF cannot be less than 7.5.')
+      document.getElementById('snf-input')?.focus()
+      return
+    }
     // if (!clr || Number(clr) <= 0) {
     //   toast.warn('Please enter valid CLR.')
     //   return
@@ -655,6 +665,10 @@ export const ManualCollection: React.FC = () => {
   const handleFatKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault()
+      if (!fat || isNaN(Number(fat)) || Number(fat) < 3.2) {
+        toast.warn('FAT cannot be less than 3.2.')
+        return
+      }
       const snfInput = document.getElementById('snf-input') as HTMLInputElement | null
       snfInput?.focus()
       snfInput?.select?.()
@@ -1074,8 +1088,12 @@ export const ManualCollection: React.FC = () => {
                     <td className="py-2 px-2 font-semibold whitespace-nowrap text-primary">
                       {item.vendorCode} - {item.dskName}
                     </td>
-                    <td className="py-2 px-2 font-bold text-slate-900 capitalize">{item.systemList}</td>
-                    <td className="py-2 px-2 font-semibold text-primary capitalize">{item.canName}</td>
+                    <td className="py-2 px-2 font-bold text-slate-900 capitalize">
+                      {item.systemList}
+                    </td>
+                    <td className="py-2 px-2 font-semibold text-primary capitalize">
+                      {item.canName}
+                    </td>
                     <td className="py-2 px-2">
                       <span
                         className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
