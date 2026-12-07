@@ -535,26 +535,46 @@ export const ManualCollection: React.FC = () => {
     }
     if (!selectedRoute) {
       toast.warn('Please select Route Name.')
+      setTimeout(() => {
+        const routeInput = document.getElementById('route-select-input') as HTMLInputElement | null
+        routeInput?.focus()
+      }, 100)
       return
     }
     if (!selectedVendor) {
       toast.warn('Please select DSK Name.')
+      setTimeout(() => {
+        const dskInput = document.getElementById('vendor-select-input') as HTMLInputElement | null
+        dskInput?.focus()
+      }, 100)
       return
     }
     if (!noOfCans || Number(noOfCans) <= 0) {
       toast.warn('Please enter valid No. of Cans (greater than 0).')
+      setTimeout(() => {
+        const cansInput = document.getElementById('no-of-cans-input') as HTMLInputElement | null
+
+        cansInput?.focus()
+      }, 100)
       return
     }
     if (!weightCans || Number(weightCans) <= 0) {
       toast.warn('Please enter valid Weight (greater than 0).')
+      setTimeout(() => {
+        const weightInput = document.getElementById('weight-input') as HTMLInputElement | null
+
+        weightInput?.focus()
+      }, 100)
       return
     }
     if (!fat || Number(fat) <= 0) {
       toast.warn('Please enter valid FAT.')
+      document.getElementById('fat-input')?.focus()
       return
     }
     if (!snf || Number(snf) <= 0) {
       toast.warn('Please enter valid SNF.')
+      document.getElementById('snf-input')?.focus()
       return
     }
     if (!fat || isNaN(Number(fat)) || Number(fat) < 3.2) {
@@ -1020,7 +1040,7 @@ export const ManualCollection: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
                 <th className="py-2 px-2 whitespace-nowrap">Sample No</th>
                 <th className="py-2 px-2 whitespace-nowrap">Date</th>
                 <th className="py-2 px-2 whitespace-nowrap">Shift</th>

@@ -309,7 +309,7 @@ export const ProcurementCollection: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Preserve system and browser shortcuts (Ctrl+C, Ctrl+V, Ctrl+R, etc.)
       if (e.ctrlKey || e.metaKey) return
-      
+
       const activeEl = document.activeElement as HTMLElement | null
       const tagName = activeEl?.tagName
       const inputType = activeEl instanceof HTMLInputElement ? activeEl.type : ''
@@ -655,19 +655,38 @@ export const ProcurementCollection: React.FC = () => {
     }
     if (!selectedRoute) {
       toast.warn('Please select Route Name.')
+      setTimeout(() => {
+        const routeInput = document.getElementById('route-select-input') as HTMLInputElement | null
+        routeInput?.focus()
+      }, 100)
       return
     }
     if (!selectedVendor) {
-      toast.warn('Please select Vendor Name.')
+      toast.warn('Please select DSK Name.')
+      setTimeout(() => {
+        const dskInput = document.getElementById('vendor-select-input') as HTMLInputElement | null
+        dskInput?.focus()
+      }, 100)
       return
     }
     if (!noOfCans || Number(noOfCans) <= 0) {
       toast.warn('Please enter valid No. of Cans (greater than 0).')
+      setTimeout(() => {
+        const cansInput = document.getElementById('no-of-cans-input') as HTMLInputElement | null
+
+        cansInput?.focus()
+      }, 100)
+
       return
     }
     // Machine weight check: Must be calculated by the scale
     if (!weightCans || Number(weightCans) <= 0) {
       toast.error('No weight received from scale! Please wait for scale machine reading.')
+      setTimeout(() => {
+        const cansInput = document.getElementById('no-of-cans-input') as HTMLInputElement | null
+
+        cansInput?.focus()
+      }, 100)
       return
     }
 
@@ -1096,7 +1115,7 @@ export const ProcurementCollection: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
                 <th className="py-2 px-2 whitespace-nowrap">Sample No</th>
                 <th className="py-2 px-2 whitespace-nowrap">Date</th>
                 <th className="py-2 px-2 whitespace-nowrap">Shift</th>
@@ -1161,9 +1180,13 @@ export const ProcurementCollection: React.FC = () => {
                     <td className="py-2 px-2 font-semibold whitespace-nowrap text-primary">
                       {item.vendorCode} - {item.dskName}
                     </td>
-                    <td className="py-2 px-2 font-bold text-slate-900 capitalize">{item.systemList}</td>
+                    <td className="py-2 px-2 font-bold text-slate-900 capitalize">
+                      {item.systemList}
+                    </td>
 
-                    <td className="py-2 px-2 font-semibold text-primary capitalize">{item.canName}</td>
+                    <td className="py-2 px-2 font-semibold text-primary capitalize">
+                      {item.canName}
+                    </td>
                     <td className="py-2 px-2">
                       <span
                         className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${

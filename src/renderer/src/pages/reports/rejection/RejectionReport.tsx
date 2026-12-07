@@ -557,7 +557,7 @@
 //         <div className="overflow-x-auto">
 //           <table id="rejection-report-table" className="w-full text-left border-collapse">
 //             <thead>
-//               <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+//               <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
 //                 <th className="py-2 px-2 whitespace-nowrap">Date</th>
 //                 <th className="py-2 px-2 whitespace-nowrap">Shift</th>
 //                 <th className="py-2 px-2 whitespace-nowrap">Plant Id</th>
@@ -673,7 +673,6 @@
 
 // export default RejectionReport
 
-
 import React, { useState, useEffect, useMemo } from 'react'
 import { FileSpreadsheet, FileDown, Search, RefreshCw } from 'lucide-react'
 import { toast } from 'react-toastify'
@@ -732,8 +731,12 @@ export const RejectionReport: React.FC = () => {
   const [vendorCode, setVendorCode] = useState<string>('')
 
   // Route & Vendor Dropdown Options
-  const [routeOptions, setRouteOptions] = useState<SelectOption[]>([{ value: '', label: 'All Routes' }])
-  const [vendorOptions, setVendorOptions] = useState<SelectOption[]>([{ value: '', label: 'All Vendors' }])
+  const [routeOptions, setRouteOptions] = useState<SelectOption[]>([
+    { value: '', label: 'All Routes' }
+  ])
+  const [vendorOptions, setVendorOptions] = useState<SelectOption[]>([
+    { value: '', label: 'All Vendors' }
+  ])
   const [loadingRoutes, setLoadingRoutes] = useState<boolean>(false)
   const [loadingVendors, setLoadingVendors] = useState<boolean>(false)
 
@@ -848,12 +851,10 @@ export const RejectionReport: React.FC = () => {
       const vendorVal = selectedVendor?.trim() || undefined
       const actualLimit = limitVal === 'all' ? 1000000000 : limitVal
 
-
-
-      console.log("shiftNum", shiftNum);
-      console.log("selectedDate", selectedDate);
-      console.log("routeVal", routeVal);
-      console.log("vendorVal", vendorVal);
+      console.log('shiftNum', shiftNum)
+      console.log('selectedDate', selectedDate)
+      console.log('routeVal', routeVal)
+      console.log('vendorVal', vendorVal)
 
       if (typeof window !== 'undefined' && window.api?.getRejectionReport) {
         const response = await window.api.getRejectionReport(
@@ -1126,7 +1127,9 @@ export const RejectionReport: React.FC = () => {
       margin: { left: 9, right: 9, top: 10, bottom: 8 }
     })
 
-    doc.save(`Rejection_Report_${appliedDate}_Shift_${appliedShift || 'All'}${appliedRouteCode ? `_Route_${appliedRouteCode}` : ''}.pdf`)
+    doc.save(
+      `Rejection_Report_${appliedDate}_Shift_${appliedShift || 'All'}${appliedRouteCode ? `_Route_${appliedRouteCode}` : ''}.pdf`
+    )
     toast.success('PDF export successfully!')
   }
 
@@ -1241,7 +1244,7 @@ export const RejectionReport: React.FC = () => {
         <div className="overflow-x-auto mt-2">
           <table id="rejection-report-table" className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
                 <th className="py-2 px-2 whitespace-nowrap">Date</th>
                 <th className="py-2 px-2 whitespace-nowrap">Shift</th>
                 <th className="py-2 px-2 whitespace-nowrap">Plant Id</th>
@@ -1289,8 +1292,12 @@ export const RejectionReport: React.FC = () => {
                       {item.routeName || item.route || '-'}
                     </td>
                     <td className="py-2 px-2 text-slate-700">{item.dskCode || '-'}</td>
-                    <td className="py-2 px-2 font-semibold text-slate-800">{item.dskName || '-'}</td>
-                    <td className="py-2 px-2 text-slate-700">{item.supervisorName || item.supervisor || '-'}</td>
+                    <td className="py-2 px-2 font-semibold text-slate-800">
+                      {item.dskName || '-'}
+                    </td>
+                    <td className="py-2 px-2 text-slate-700">
+                      {item.supervisorName || item.supervisor || '-'}
+                    </td>
                     <td className="py-2 px-2 text-slate-700">{item.noOfCanes ?? 0}</td>
                     <td className="py-2 px-2 font-bold text-emerald-600">
                       {Number(item.aproxQuantity || 0).toFixed(1)}
@@ -1308,7 +1315,10 @@ export const RejectionReport: React.FC = () => {
             {rejections.length > 0 && (
               <tfoot className="bg-slate-50 border-t-2 border-slate-200 text-xs font-bold text-slate-800">
                 <tr>
-                  <td colSpan={7} className="py-2.5 px-2 text-right uppercase text-slate-600 tracking-wider">
+                  <td
+                    colSpan={7}
+                    className="py-2.5 px-2 text-right uppercase text-slate-600 tracking-wider"
+                  >
                     Total:
                   </td>
                   <td className="py-2.5 px-2 font-semibold text-primary">{totals.totalCans}</td>

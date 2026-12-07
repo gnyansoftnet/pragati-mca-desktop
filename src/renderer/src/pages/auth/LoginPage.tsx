@@ -64,7 +64,7 @@ export const LoginPage: React.FC = () => {
   const plantCodeInputRef = useRef<HTMLInputElement | null>(null)
 
   useEffect(() => {
-    if (checkingUsers || showConfirmModal) return
+    if (checkingUsers || showConfirmModal) return () => {}
 
     const timer = setTimeout(() => {
       if (showSyncInput) {

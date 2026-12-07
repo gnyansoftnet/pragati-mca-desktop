@@ -122,7 +122,7 @@ export const Users: React.FC = () => {
         // Refresh users table to display newly synced data
         // await fetchPaginatedUsers(1, pageSize, searchQuery)
         // await fetchLastSynced()
-        logout();
+        logout()
         navigate('/')
       } else {
         toast.error(result?.message || 'Failed to sync users from server.')
@@ -234,7 +234,7 @@ export const Users: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
                 <th className="py-2 px-2">Sl No</th>
                 <th className="py-2 px-2">User Code</th>
                 <th className="py-2 px-2">User Name</th>

@@ -19,7 +19,6 @@
 //   const { user } = useAuth()
 //   const { shiftOptions, currentShiftId, loadingShifts } = useShift(user?.plant)
 
-
 //   const shiftOptionsWithAll = [{ value: '', label: 'All Shifts' }, ...shiftOptions]
 
 //   // Current Date in YYYY-MM-DD
@@ -106,7 +105,7 @@
 //   // Automatically fetch report once currentShiftId is detected by useShift
 //   useEffect(() => {
 //     if (
-//       // currentShiftId && 
+//       // currentShiftId &&
 //       !initialLoadedRef.current) {
 //       initialLoadedRef.current = true
 //       setShift('')
@@ -436,7 +435,7 @@
 //         <div className="overflow-x-auto mt-2">
 //           <table id="truck-sheet-table" className="w-full text-left border-collapse">
 //             <thead>
-//               <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+//               <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
 //                 <th className="py-2 px-2 whitespace-nowrap">Sample No</th>
 //                 <th className="py-2 px-2 whitespace-nowrap">Date</th>
 //                 <th className="py-2 px-2 whitespace-nowrap">Shift</th>
@@ -488,7 +487,7 @@
 //                     </td>
 //                     <td className="py-2 px-2 font-semibold text-primary">{item.vendorCode || '-'}</td>
 //                     <td className="py-2 px-2 font-semibold text-slate-800">{item.dskName || '-'}</td>
-                    
+
 //                     <td className="py-2 px-2 font-semibold text-primary">{item.noOfCans ?? 0}</td>
 //                     <td className="py-2 px-2 font-bold text-slate-800">
 //                       {Number(item.grossWeight || 0).toFixed(1)}
@@ -530,12 +529,7 @@
 
 // export default TruckReport
 import React, { useState, useEffect, useMemo } from 'react'
-import {
-  FileSpreadsheet,
-  FileDown,
-  Search,
-  RefreshCw
-} from 'lucide-react'
+import { FileSpreadsheet, FileDown, Search, RefreshCw } from 'lucide-react'
 import { toast } from 'react-toastify'
 import jsPDF from 'jspdf'
 import autoTable from 'jspdf-autotable'
@@ -589,8 +583,12 @@ export const TruckReport: React.FC = () => {
   const [vendorCode, setVendorCode] = useState<string>('')
 
   // Route & Vendor Options
-  const [routeOptions, setRouteOptions] = useState<SelectOption[]>([{ value: '', label: 'All Routes' }])
-  const [vendorOptions, setVendorOptions] = useState<SelectOption[]>([{ value: '', label: 'All Vendors' }])
+  const [routeOptions, setRouteOptions] = useState<SelectOption[]>([
+    { value: '', label: 'All Routes' }
+  ])
+  const [vendorOptions, setVendorOptions] = useState<SelectOption[]>([
+    { value: '', label: 'All Vendors' }
+  ])
   const [loadingRoutes, setLoadingRoutes] = useState<boolean>(false)
   const [loadingVendors, setLoadingVendors] = useState<boolean>(false)
 
@@ -1000,7 +998,9 @@ export const TruckReport: React.FC = () => {
       margin: { left: 7, right: 7, top: 10, bottom: 8 }
     })
 
-    doc.save(`Truck_Sheet_${appliedDate}_Shift_${appliedShift || 'All'}${appliedRouteCode ? `_Route_${appliedRouteCode}` : ''}.pdf`)
+    doc.save(
+      `Truck_Sheet_${appliedDate}_Shift_${appliedShift || 'All'}${appliedRouteCode ? `_Route_${appliedRouteCode}` : ''}.pdf`
+    )
     toast.success('PDF export successfully!')
   }
 
@@ -1115,7 +1115,7 @@ export const TruckReport: React.FC = () => {
         <div className="overflow-x-auto mt-2">
           <table id="truck-sheet-table" className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
                 <th className="py-2 px-2 whitespace-nowrap">Sample No</th>
                 <th className="py-2 px-2 whitespace-nowrap">Date</th>
                 <th className="py-2 px-2 whitespace-nowrap">Shift</th>
@@ -1165,9 +1165,13 @@ export const TruckReport: React.FC = () => {
                     <td className="py-2 px-2 font-semibold text-primary max-w-40 truncate">
                       {item.rootName || item.rootCode || '-'}
                     </td>
-                    <td className="py-2 px-2 font-semibold text-primary">{item.vendorCode || '-'}</td>
-                    <td className="py-2 px-2 font-semibold text-slate-800">{item.dskName || '-'}</td>
-                    
+                    <td className="py-2 px-2 font-semibold text-primary">
+                      {item.vendorCode || '-'}
+                    </td>
+                    <td className="py-2 px-2 font-semibold text-slate-800">
+                      {item.dskName || '-'}
+                    </td>
+
                     <td className="py-2 px-2 font-semibold text-primary">{item.noOfCans ?? 0}</td>
                     <td className="py-2 px-2 font-bold text-slate-800">
                       {Number(item.grossWeight || 0).toFixed(1)}
