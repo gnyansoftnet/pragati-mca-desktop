@@ -511,7 +511,7 @@ export const DashboardPage: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+                <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
                   <th className="py-2.5 px-2 whitespace-nowrap">Sample No</th>
                   <th className="py-2.5 px-2 whitespace-nowrap">Shift</th>
                   <th className="py-2.5 px-2 whitespace-nowrap">Plant</th>
@@ -565,8 +565,12 @@ export const DashboardPage: React.FC = () => {
                       <td className="py-2 px-2 font-semibold text-primary whitespace-nowrap">
                         {item.vendorCode}- {item.dskName}
                       </td>
-                      <td className="py-2 px-2 font-bold text-slate-900 capitalize">{item.systemList}</td>
-                      <td className="py-2 px-2 font-semibold text-primary capitalize">{item.canName}</td>
+                      <td className="py-2 px-2 font-bold text-slate-900 capitalize">
+                        {item.systemList}
+                      </td>
+                      <td className="py-2 px-2 font-semibold text-primary capitalize">
+                        {item.canName}
+                      </td>
                       <td className="py-2 px-2">
                         <span
                           className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
@@ -660,7 +664,7 @@ export const DashboardPage: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+                <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
                   <th className="py-2.5 px-2 whitespace-nowrap">Date</th>
                   <th className="py-2.5 px-2 whitespace-nowrap">Shift</th>
                   <th className="py-2.5 px-2 whitespace-nowrap">Plant</th>

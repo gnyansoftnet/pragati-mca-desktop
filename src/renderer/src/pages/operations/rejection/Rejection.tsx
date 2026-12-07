@@ -179,7 +179,7 @@ export const Rejection: React.FC = () => {
         if (shouldFocusDskRef.current) {
           shouldFocusDskRef.current = false
           setTimeout(() => {
-            const dskInput = document.getElementById('dsk-select-input') as HTMLInputElement | null
+            const dskInput = document.getElementById('vendor-select-input') as HTMLInputElement | null
             dskInput?.focus()
           }, 80)
         }
@@ -227,7 +227,6 @@ export const Rejection: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey) return
 
-
       const activeEl = document.activeElement as HTMLElement | null
       const tagName = activeEl?.tagName
       const inputType = activeEl instanceof HTMLInputElement ? activeEl.type : ''
@@ -242,7 +241,6 @@ export const Rejection: React.FC = () => {
         return // Lets the user type letters freely into search/text inputs
       }
 
-
       const key = e.key.toLowerCase()
 
       if (key === 'r') {
@@ -253,7 +251,7 @@ export const Rejection: React.FC = () => {
           routeInput.select?.()
         }
       } else if (key === 'd') {
-        const vendorInput = (document.getElementById('dsk-select-input') ||
+        const vendorInput = (document.getElementById('vendor-select-input') ||
           document.getElementById('vendor-select-input')) as HTMLInputElement | null
         if (vendorInput && (e.altKey || document.activeElement !== vendorInput)) {
           e.preventDefault()
@@ -318,7 +316,7 @@ export const Rejection: React.FC = () => {
     if (val) {
       shouldFocusDskRef.current = true
       setTimeout(() => {
-        const dskInput = document.getElementById('dsk-select-input') as HTMLInputElement | null
+        const dskInput = document.getElementById('vendor-select-input') as HTMLInputElement | null
         dskInput?.focus()
       }, 100)
     }
@@ -411,7 +409,7 @@ export const Rejection: React.FC = () => {
   }
 
   useEffect(() => {
-    if (!shift) return ()=> {}
+    if (!shift) return () => {}
     const timer = setTimeout(() => {
       fetchPaginatedRejections(1, pageSize, searchQuery, shift)
     }, 300)
@@ -426,10 +424,12 @@ export const Rejection: React.FC = () => {
     }
     if (!selectedRoute) {
       toast.warn('Please select a route name.')
+      document.getElementById('route-select-input')?.focus()
       return
     }
     if (!selectedVendor) {
       toast.warn('Please select a DSK name.')
+      document.getElementById('vendor-select-input')?.focus()
       return
     }
     if (!shift) {
@@ -438,23 +438,28 @@ export const Rejection: React.FC = () => {
     }
     if (!noOfCans || Number(noOfCans) <= 0) {
       toast.warn('No. of cans must be greater than 0.')
+      document.getElementById('no-of-cans-input')?.focus()
       return
     }
     const formattedQty = formatApproxQuantity(approxQuantity)
     if (!formattedQty || Number(formattedQty) <= 0) {
       toast.warn('Approx quantity must be greater than 0.')
+      document.getElementById('approx-quantity-input')?.focus()
       return
     }
     if (!selectedReason) {
       toast.warn('Please select a rejection reason.')
+      document.getElementById('reason-select-input')?.focus()
       return
     }
     if (isOtherReason && !reasonFor.trim()) {
       toast.warn('Please enter reason description for "Others".')
+      document.getElementById('reason-for-input')?.focus()
       return
     }
     if (isOtherReason && reasonFor.trim().length > 100) {
       toast.warn('Reason description cannot be more than 100 characters.')
+      document.getElementById('reason-for-input')?.focus()
       return
     }
 
@@ -600,7 +605,7 @@ export const Rejection: React.FC = () => {
               </label>
               <CustomForm.CustomSelectSearchField
                 name="vendor"
-                inputId="dsk-select-input"
+                inputId="vendor-select-input"
                 placeholder={
                   !selectedRoute
                     ? 'Please select a route first...'
@@ -804,7 +809,7 @@ export const Rejection: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
                 {/* <th className="py-2 px-2">ID</th> */}
                 <th className="py-2 px-2">Date</th>
                 <th className="py-2 px-2">Shift</th>

@@ -289,7 +289,7 @@
 //         <div className="overflow-x-auto">
 //           <table className="w-full text-left border-collapse">
 //             <thead>
-//               <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+//               <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
 //                 <th className="py-2 px-2 whitespace-nowrap">Sample No</th>
 //                 <th className="py-2 px-2 whitespace-nowrap min-w-30">Analyzer Port</th>
 //                 <th className="py-2 px-2 whitespace-nowrap">Net Weight</th>
@@ -465,7 +465,6 @@
 // }
 
 // export default Analyze
-
 
 // import React, { useState, useEffect, useRef } from 'react'
 // import { Search, Activity, CheckCircle2, Clock, RefreshCw } from 'lucide-react'
@@ -774,7 +773,7 @@
 //           className="w-full"
 //         >
 //           <div className="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-2.5 items-end">
-            
+
 //             <div className="space-y-1.5">
 //               <label className="text-xs font-semibold text-slate-700">Date</label>
 //               <CustomForm.CustomDateField
@@ -825,7 +824,7 @@
 //         <div className="overflow-x-auto">
 //           <table className="w-full text-left border-collapse">
 //             <thead>
-//               <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+//               <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
 //                 <th className="py-2 px-2 whitespace-nowrap">Sample No</th>
 //                 <th className="py-2 px-2 whitespace-nowrap min-w-30">Analyzer Port</th>
 //                 <th className="py-2 px-2 whitespace-nowrap">Net Weight</th>
@@ -879,7 +878,7 @@
 //                       key={item.id ?? index}
 //                       onClick={() => {
 //                         if (!isAnalyzed && isRowActive) {
-//                           setActiveSampleId(item.id) 
+//                           setActiveSampleId(item.id)
 //                         }
 //                       }}
 //                       className={`transition ${
@@ -1067,7 +1066,7 @@ export const Analyze: React.FC = () => {
     .filter((p) => isAnalyzer(p.parserType) && p.status === 'connected')
     .sort((a, b) => a.parserType.localeCompare(b.parserType))
 
-    // console.log("connectedAnalyzers", connectedAnalyzers)
+  // console.log("connectedAnalyzers", connectedAnalyzers)
 
   // const shifts = [
   //   { value: '1', label: 'Morning' },
@@ -1295,7 +1294,11 @@ export const Analyze: React.FC = () => {
       }
 
       // Clear serial readings for all submitted analyzers so old FAT/SNF cannot be reused
-      if (clearedPorts.length > 0 && typeof window !== 'undefined' && window.api?.clearSerialReadings) {
+      if (
+        clearedPorts.length > 0 &&
+        typeof window !== 'undefined' &&
+        window.api?.clearSerialReadings
+      ) {
         const keysToClear = clearedPorts.flatMap((port) => [
           `${port}.fat`,
           `${port}.snf`,
@@ -1409,7 +1412,6 @@ export const Analyze: React.FC = () => {
           className="w-full"
         >
           <div className="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-2.5 items-end">
-            
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-700">Date</label>
               <CustomForm.CustomDateField
@@ -1447,7 +1449,15 @@ export const Analyze: React.FC = () => {
                 variant="primary"
                 icon={<Search className="w-3.5 h-3.5 text-white" />}
                 // label={loading ? 'Finding...' : 'Find (F)'}
-                label={loading ? 'Finding...' : <><u>F</u>ind</>}
+                label={
+                  loading ? (
+                    'Finding...'
+                  ) : (
+                    <>
+                      <u>F</u>ind
+                    </>
+                  )
+                }
                 onClick={() => fetchMilkSamples()}
                 disabled={loading}
               />
@@ -1460,7 +1470,7 @@ export const Analyze: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
                 <th className="py-2 px-2 whitespace-nowrap">Sample No</th>
                 <th className="py-2 px-2 whitespace-nowrap min-w-30">Analyzer Port</th>
                 <th className="py-2 px-2 whitespace-nowrap">Net Weight</th>
@@ -1484,7 +1494,8 @@ export const Analyze: React.FC = () => {
               {!loading && samples.length === 0 && (
                 <tr>
                   <td colSpan={6} className="py-4 text-center text-slate-400 font-medium">
-                    No samples found. Click &quot;Find&quot; / Enter "f" to load pending milk samples.
+                    No samples found. Click &quot;Find&quot; / Enter "f" to load pending milk
+                    samples.
                   </td>
                 </tr>
               )}
@@ -1508,7 +1519,8 @@ export const Analyze: React.FC = () => {
                     .map(([_, port]) => port)
 
                   const availableAnalyzers = connectedAnalyzers.filter(
-                    (port) => !usedPorts.includes(port.parserType) || port.parserType === selectedAnalyzer
+                    (port) =>
+                      !usedPorts.includes(port.parserType) || port.parserType === selectedAnalyzer
                   )
 
                   return (
@@ -1660,9 +1672,7 @@ export const Analyze: React.FC = () => {
               variant="primary"
               icon={<CheckCircle2 className="w-3.5 h-3.5 text-white" />}
               label={
-                submittingBatch
-                  ? 'Submitting...'
-                  : `Submit (${activeSelectedRows.length}) (Enter)`
+                submittingBatch ? 'Submitting...' : `Submit (${activeSelectedRows.length}) (Enter)`
               }
               onClick={handleBatchSubmit}
               disabled={!canSubmitBatch}

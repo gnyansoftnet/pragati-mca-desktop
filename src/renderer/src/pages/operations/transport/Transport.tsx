@@ -360,7 +360,7 @@ export const Transport: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+              <tr className="border-b border-slate-100 bg-slate-500/10 text-[10px] font-bold text-slate-800 uppercase tracking-wider">
                 <th className="py-2 px-2 whitespace-nowrap">ID</th>
                 <th className="py-2 px-2 whitespace-nowrap">Transport Code</th>
                 <th className="py-2 px-2 whitespace-nowrap">Plant Id</th>
@@ -417,7 +417,9 @@ export const Transport: React.FC = () => {
                             : 'bg-amber-50 text-amber-700 border-amber-200'
                         }`}
                       >
-                        {item.syncStatus === 'synced' || item.syncStatus === '1' ? 'Synced' : 'Pending'}
+                        {item.syncStatus === 'synced' || item.syncStatus === '1'
+                          ? 'Synced'
+                          : 'Pending'}
                       </span>
                     </td>
                   </tr>
