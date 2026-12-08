@@ -16,40 +16,35 @@ export class ReportRepo implements IReportRepo {
       throw new Error('Invalid date format. Use YYYY-MM-DD.')
     }
     const sql = `
-      SELECT 
-        m.root_code AS route_code,
-        COALESCE(r.route_name, m.root_code) AS route_name,
-        -- ================= MORNING (shift = 1) =================
-        COALESCE(SUM(CASE WHEN m.shift = 1 THEN m.net_weight ELSE 0 END), 0) AS morning_total_kg,
-        COALESCE(
-          SUM(CASE WHEN m.shift = 1 THEN m.net_weight * m.fat ELSE 0 END) 
-          / NULLIF(SUM(CASE WHEN m.shift = 1 THEN m.net_weight ELSE 0 END), 0),
-          0
-        ) AS morning_fat_avg,
-        COALESCE(
-          SUM(CASE WHEN m.shift = 1 THEN m.net_weight * m.snf ELSE 0 END) 
-          / NULLIF(SUM(CASE WHEN m.shift = 1 THEN m.net_weight ELSE 0 END), 0),
-          0
-        ) AS morning_snf_avg,
-        -- ================= EVENING (shift = 2) =================
-        COALESCE(SUM(CASE WHEN m.shift = 2 THEN m.net_weight ELSE 0 END), 0) AS evening_total_kg,
-        COALESCE(
-          SUM(CASE WHEN m.shift = 2 THEN m.net_weight * m.fat ELSE 0 END) 
-          / NULLIF(SUM(CASE WHEN m.shift = 2 THEN m.net_weight ELSE 0 END), 0),
-          0
-        ) AS evening_fat_avg,
-        COALESCE(
-          SUM(CASE WHEN m.shift = 2 THEN m.net_weight * m.snf ELSE 0 END) 
-          / NULLIF(SUM(CASE WHEN m.shift = 2 THEN m.net_weight ELSE 0 END), 0),
-          0
-        ) AS evening_snf_avg
-      FROM milk_collection_details m
-      LEFT JOIN route r ON r.route_code = m.root_code
-      WHERE m.d_flag = 0
-        AND m.sample_date BETWEEN ? AND ?
-      GROUP BY m.root_code, r.route_name
-      ORDER BY m.root_code ASC
-    `
+            SELECT
+              m.root_code AS route_code,
+              COALESCE(r.route_name, m.root_code) AS route_name,
+
+              /* ================= MORNING (shift = 1) ================= */
+              CAST(SUM(CASE WHEN m.shift = 1 THEN COALESCE(m.net_weight, 0) ELSE 0 END) AS DECIMAL(12,1)) AS morning_total_kg,
+              CAST(COALESCE(
+                SUM(CASE WHEN m.shift = 1 THEN COALESCE(m.net_weight, 0) * COALESCE(m.fat, 0) ELSE 0 END)
+                / NULLIF(SUM(CASE WHEN m.shift = 1 AND m.fat IS NOT NULL THEN COALESCE(m.net_weight, 0) ELSE 0 END), 0), 0) AS DECIMAL(12,1)) AS morning_fat_avg,
+              CAST(COALESCE(
+                SUM(CASE WHEN m.shift = 1 THEN COALESCE(m.net_weight, 0) * COALESCE(m.snf, 0) ELSE 0 END)
+                / NULLIF(SUM(CASE WHEN m.shift = 1 AND m.snf IS NOT NULL THEN COALESCE(m.net_weight, 0) ELSE 0 END), 0), 0) AS DECIMAL(12,1)) AS morning_snf_avg,
+
+              /* ================= EVENING (shift = 2) ================= */
+              CAST(SUM(CASE WHEN m.shift = 2 THEN COALESCE(m.net_weight, 0) ELSE 0 END) AS DECIMAL(12,1)) AS evening_total_kg,
+              CAST(COALESCE(
+                SUM(CASE WHEN m.shift = 2 THEN COALESCE(m.net_weight, 0) * COALESCE(m.fat, 0) ELSE 0 END)
+                / NULLIF(SUM(CASE WHEN m.shift = 2 AND m.fat IS NOT NULL THEN COALESCE(m.net_weight, 0) ELSE 0 END), 0), 0) AS DECIMAL(12,1)) AS evening_fat_avg,
+              CAST(COALESCE(
+                SUM(CASE WHEN m.shift = 2 THEN COALESCE(m.net_weight, 0) * COALESCE(m.snf, 0) ELSE 0 END)
+                / NULLIF(SUM(CASE WHEN m.shift = 2 AND m.snf IS NOT NULL THEN COALESCE(m.net_weight, 0) ELSE 0 END), 0), 0) AS DECIMAL(12,1)) AS evening_snf_avg
+
+            FROM milk_collection_details m
+            LEFT JOIN route r ON r.route_code = m.root_code
+            WHERE m.d_flag = 0
+              AND m.sample_date BETWEEN ? AND ?
+            GROUP BY m.root_code, r.route_name
+            ORDER BY m.root_code ASC
+`
     const [rows] = await db.query<PeriodicReportRow[]>(sql, [fromDate, toDate])
     return rows
   }
