@@ -1,6 +1,6 @@
 export interface ApproveCollectionRequestDto {
   id: number
-  requestId: number
+  requestId: string
   fromDate: string
   fromTime: string | null
   toDate: string

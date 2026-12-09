@@ -12,6 +12,9 @@ export function registerUserIpc(): void {
   )
 
   ipcMain.handle('user:usersExist', (_event): Promise<boolean> => service.usersExist())
+  ipcMain.handle('user:checkMannual', (_event, shift: number): Promise<boolean> =>
+    service.checkMannual(shift)
+  )
   ipcMain.handle('user:getMenu', (_event, userId: number): Promise<PermissionDto[]> =>
     service.getMenu(userId)
   )

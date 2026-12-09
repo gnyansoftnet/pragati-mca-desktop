@@ -13,6 +13,32 @@ const SQL_FIND_USER_BY_NAME = `
 
 @injectable()
 export class UserRepo implements IUserRepo {
+  async checkMannual(shift: number): Promise<boolean> {
+    const now = new Date()
+    const currentDate = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, '0'),
+      String(now.getDate()).padStart(2, '0')
+    ].join('-')
+    const currentTime24 = [
+      String(now.getHours()).padStart(2, '0'),
+      String(now.getMinutes()).padStart(2, '0'),
+      String(now.getSeconds()).padStart(2, '0')
+    ].join(':')
+    const sql = `
+    SELECT EXISTS (
+      SELECT 1
+      FROM approve_collection_request
+      WHERE shift = ?
+        AND d_flag = 0
+        AND CAST(? AS DATE) BETWEEN from_date AND to_date
+        AND CAST(? AS TIME) BETWEEN COALESCE(from_time, '00:00:00')
+                                 AND COALESCE(to_time, '23:59:59')
+    ) AS is_valid
+  `
+    const [rows] = await db.query<any[]>(sql, [shift, currentDate, currentTime24])
+    return Boolean(Number(rows[0]?.is_valid ?? 0))
+  }
   async getMenu(userId: number): Promise<PermissionRow[]> {
     const [rows] = await db.query<PermissionRow[]>(
       `SELECT

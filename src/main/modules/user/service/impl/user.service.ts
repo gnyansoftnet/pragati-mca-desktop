@@ -15,6 +15,14 @@ export class UserService implements IUserService {
     @inject(TOKENS.UserRepo) private readonly userRepo: IUserRepo,
     @inject(PasswordService) private readonly passwordService: PasswordService
   ) {}
+  async checkMannual(shift: number): Promise<boolean> {
+    try {
+      return await this.userRepo.checkMannual(shift)
+    } catch (error: any) {
+      if (error instanceof AppError) throw error
+      throw new DatabaseError('Failed to ', { cause: error })
+    }
+  }
 
   async getMenu(userId: number): Promise<PermissionDto[]> {
     try {

@@ -10,4 +10,5 @@ export interface IUserRepo {
     offset: number
   ): Promise<PagedUserRows>
   getMenu(userId: number): Promise<PermissionRow[]>
+  checkMannual(shift: number): Promise<boolean>
 }
