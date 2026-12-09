@@ -422,7 +422,7 @@ export const LoginPage: React.FC = () => {
                     handleOpenConfirm()
                   }
                 }}
-                placeholder="Plant Code (e.g. 1102)"
+                placeholder="Plant Code (e.g. 1200)"
                 className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-slate-800 focus:ring-1 focus:ring-slate-800 disabled:bg-slate-100"
               />
               <button

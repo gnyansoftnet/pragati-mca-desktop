@@ -261,7 +261,9 @@ export const Users: React.FC = () => {
               {!loadingUsers &&
                 users.map((item, index) => (
                   <tr key={item.id} className="hover:bg-slate-50/70 transition">
-                    <td className="py-2.5 px-3 font-semibold text-primary">{index + 1}</td>
+                    <td className="py-2 px-2 font-semibold text-primary">
+                      {(pageSize === 'all' ? 0 : (pagination.page - 1) * pageSize) + index + 1}
+                    </td>
                     <td className="py-2.5 px-3 font-semibold text-primary">{item.userCode}</td>
                     <td className="py-2.5 px-3 font-semibold text-slate-800">{item.userName}</td>
                     <td className="py-2.5 px-3 text-slate-600">{item.role || '-'}</td>
