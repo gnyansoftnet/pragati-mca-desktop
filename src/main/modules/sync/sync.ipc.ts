@@ -19,6 +19,9 @@ export function registerSyncIpc(): void {
     userService.saveUsers(plant, intial)
   )
   ipcMain.handle('user-sync:syncMaster', (_event) => userService.saveMaster())
+  ipcMain.handle('user-sync:syncMannualPermission', (_event, plant: string, date: string) =>
+    userService.saveMannualPermission(plant, date)
+  )
   ipcMain.handle('route-sync:syncRoutes', (_event, plant: string) => routeService.saveRoutes(plant))
 
   ipcMain.handle('vendor-sync:syncVendors', (_event, plant: string): Promise<SyncSucess> =>

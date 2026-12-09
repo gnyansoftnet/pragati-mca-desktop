@@ -7,5 +7,6 @@ export const Url = {
   user: '/api/desktop/getUsersByPlant',
   master: '/api/desktop/getMasterData',
   milkCollection: '/api/desktop/saveMilkCollection',
-  milkRejection: '/api/desktop/saveMilkRejection'
+  milkRejection: '/api/desktop/saveMilkRejection',
+  getApproveCollection: '/api/collection-request/getApproveCollection'
 } as const

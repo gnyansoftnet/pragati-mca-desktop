@@ -36,3 +36,9 @@ export interface SyncMasterRow extends RowDataPacket {
   message: string
   total: number
 }
+
+export interface SyncMannualPermissionRow extends RowDataPacket {
+  success: number
+  message: string
+  total: number
+}
