@@ -293,7 +293,9 @@ export const Vendors: React.FC = () => {
               )}
               {vendors.map((item, index) => (
                 <tr key={item.id} className="hover:bg-secondary/5 transition">
-                  <td className="py-2 px-2 font-semibold text-primary">{index + 1}</td>
+                  <td className="py-2 px-2 font-semibold text-primary">
+                    {(pageSize === 'all' ? 0 : (pagination.page - 1) * pageSize) + index + 1}
+                  </td>
                   <td className="py-2 px-2 font-semibold text-primary">{item.dskCode}</td>
                   <td className="py-2 px-2 font-semibold text-primary">{item.dskName}</td>
                   <td className="py-2 px-2 font-semibold text-primary">{item.vendorCode}</td>

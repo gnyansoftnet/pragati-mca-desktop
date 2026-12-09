@@ -298,7 +298,9 @@ export const Supervisors: React.FC = () => {
               )}
               {supervisors.map((item, index) => (
                 <tr key={item.id} className="hover:bg-slate-50/70 transition">
-                  <td className="py-2 px-2 font-semibold text-primary">{index + 1}</td>
+                  <td className="py-2 px-2 font-semibold text-primary">
+                    {(pageSize === 'all' ? 0 : (pagination.page - 1) * pageSize) + index + 1}
+                  </td>
                   <td className="py-2 px-2 font-semibold text-primary">{item.employeeId}</td>
                   <td className="py-2 px-2 font-semibold text-slate-800">
                     {`${item.firstName} ${item.lastName}`}
