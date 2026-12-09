@@ -7,4 +7,5 @@ export interface IUserService {
   usersExist(): Promise<boolean>
   getPaginatedUsers(data: PaginationRequestDto): Promise<PaginatedUsersDto>
   getMenu(userId: number): Promise<PermissionDto[]>
+  checkMannual(shift: number): Promise<boolean>
 }

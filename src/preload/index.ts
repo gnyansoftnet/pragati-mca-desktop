@@ -55,6 +55,7 @@ const api = {
   login: (userName: string, password: string): Promise<UserResponseDto> =>
     ipcRenderer.invoke('user:login', userName, password),
   usersExist: (): Promise<boolean> => ipcRenderer.invoke('user:usersExist'),
+  checkMannual: (shift: number): Promise<boolean> => ipcRenderer.invoke('user:checkMannual', shift),
   getMenu: (userId: number): Promise<PermissionDto[]> => ipcRenderer.invoke('user:getMenu', userId),
   getPaginatedUsers: (params: PaginationRequestDto): Promise<PaginatedUsersDto> =>
     ipcRenderer.invoke('user:getPaginatedUsers', params),
