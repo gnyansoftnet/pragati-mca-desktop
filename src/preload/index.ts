@@ -64,6 +64,8 @@ const api = {
     ipcRenderer.invoke('user-sync:syncUser', plant, intial),
 
   syncMaster: (): Promise<SyncSucess> => ipcRenderer.invoke('user-sync:syncMaster'),
+  syncMannualPermission: (plant: string, date: string): Promise<SyncSucess> =>
+    ipcRenderer.invoke('user-sync:syncMannualPermission', plant, date),
 
   syncRoutes: (plant: string): Promise<SyncSucess> =>
     ipcRenderer.invoke('route-sync:syncRoutes', plant),

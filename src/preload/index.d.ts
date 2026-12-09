@@ -72,6 +72,7 @@ declare global {
       // ===========================SYNC PROCESS=========================
       syncUser: (plant: string, intial: string) => Promise<SyncSucess>
       syncMaster: () => Promise<SyncSucess>
+      syncMannualPermission: (plant: string, date: string) => Promise<SyncSucess>
       syncRoutes: (plant: string) => Promise<SyncSucess>
       syncVendors: (plant: string) => Promise<SyncSucess>
       syncSupervisors: (plant: string) => Promise<SyncSucess>
