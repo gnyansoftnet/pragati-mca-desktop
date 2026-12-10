@@ -287,6 +287,22 @@ const syncMasterDataSilently = async (userData: UserResponseDto): Promise<void> 
         console.warn('Silent sync user error:', err)
       }
     }
+
+    // 5. Sync manual collection permissions for today
+    if (window.api?.syncMannualPermission) {
+      try {
+        const today = new Date()
+        const currentDate = [
+          today.getFullYear(),
+          String(today.getMonth() + 1).padStart(2, '0'),
+          String(today.getDate()).padStart(2, '0')
+        ].join('-')
+        await window.api.syncMannualPermission(plant, currentDate)
+      } catch (err) {
+        console.warn('Silent sync manual permission error:', err)
+      }
+    }
+
   } catch (error) {
     console.warn('Background sync failed during login:', error)
   }

@@ -4,6 +4,7 @@ import { ChevronDown, ChevronRight, Circle } from 'lucide-react'
 import { useAuth } from '../../../context/AuthContext'
 import { DynamicIcon } from '../../DynamicIcon'
 import { DynamicMenuItem } from '../../../types/menu'
+import { useShift } from '../../../hooks/useShift'
 
 interface SidebarMenuProps {
   isCollapsed: boolean
@@ -13,11 +14,50 @@ interface SidebarMenuProps {
 export const SidebarMenu: React.FC<SidebarMenuProps> = ({ isCollapsed, onCloseMobile }) => {
   const navigate = useNavigate()
   const location = useLocation()
-  const { menus } = useAuth()
+  // const { menus } = useAuth()
+  const { menus, user } = useAuth()
+  const { currentShiftId } = useShift(user?.plant)
+  const [isManualAllowed, setIsManualAllowed] = useState<boolean>(false)
+
+  const hasManualMenu = menus.some(
+    (item) => String(item.pageId) === '2' || item.path === '/manual-collection'
+  )
+
+  useEffect(() => {
+    if (!hasManualMenu || !currentShiftId) {
+      setIsManualAllowed(false)
+      return () => {}
+    }
+
+    let isMounted = true
+
+    const verifyManualAccess = async () => {
+      try {
+        const allowed = await window.api.checkMannual(Number(currentShiftId))
+        if (isMounted) {
+          setIsManualAllowed(Boolean(allowed))
+        }
+      } catch (error) {
+        console.error('Failed to check manual collection permission:', error)
+        if (isMounted) {
+          setIsManualAllowed(false)
+        }
+      }
+    }
+
+    // Check immediately and re-check every 30s as time/shift changes
+    verifyManualAccess()
+    const interval = setInterval(verifyManualAccess, 30000)
+
+    return () => {
+      isMounted = false
+      clearInterval(interval)
+    }
+  }, [hasManualMenu, currentShiftId])
 
   // Track expanded parent menus (e.g., Farmers)
   // const [expandedMenus, setExpandedMenus] = useState<Record<string | number, boolean>>({
-  //   2: true 
+  //   2: true
   // })
   const [expandedMenus, setExpandedMenus] = useState<Record<string | number, boolean>>({
     'parent-master': false,
@@ -47,6 +87,11 @@ export const SidebarMenu: React.FC<SidebarMenuProps> = ({ isCollapsed, onCloseMo
   }
 
   const handleMenuClick = (item: DynamicMenuItem): void => {
+    const isManualItem = String(item.pageId) === '2' || item.path === '/manual-collection'
+    if (isManualItem && !isManualAllowed) {
+      return
+    }
+
     if (item.children && item.children.length > 0) {
       toggleSubmenu(item.id)
     } else {
@@ -73,6 +118,9 @@ export const SidebarMenu: React.FC<SidebarMenuProps> = ({ isCollapsed, onCloseMo
         <div className="p-4 text-center text-xs text-slate-800">Loading menus...</div>
       ) : (
         orderedMenus.map((item) => {
+          const isManualItem = String(item.pageId) === '2' || item.path === '/manual-collection'
+          const isItemDisabled = isManualItem && !isManualAllowed
+
           const target = item.path.startsWith('/admin') ? item.path : `/admin${item.path}`
           const isDirectActive =
             location.pathname === target ||
@@ -97,14 +145,23 @@ export const SidebarMenu: React.FC<SidebarMenuProps> = ({ isCollapsed, onCloseMo
               {/* Parent Item */}
               <button
                 type="button"
+                disabled={isItemDisabled}
                 onClick={() => handleMenuClick(item)}
-                title={isCollapsed ? item.title : undefined}
-                className={`w-full group flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-sm font-medium transition-all duration-200 cursor-pointer ${
-                  isParentActive && !hasChildren
-                    ? 'bg-linear-to-r from-primary to-secondary text-white shadow-md shadow-primary/25 font-semibold'
-                    : isParentActive && hasChildren
-                      ? 'bg-teal-50/70 text-primary font-semibold'
-                      : 'text-slate-800 hover:text-slate-800 hover:bg-slate-50'
+                title={
+                  isItemDisabled
+                    ? 'Manual Collection is inactive for current shift'
+                    : isCollapsed
+                      ? item.title
+                      : undefined
+                }
+                className={`w-full group flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-sm font-medium transition-all duration-200 ${
+                  isItemDisabled
+                    ? 'opacity-45 cursor-not-allowed text-slate-400 bg-slate-50/50'
+                    : isParentActive && !hasChildren
+                      ? 'bg-linear-to-r from-primary to-secondary text-white shadow-md shadow-primary/25 font-semibold cursor-pointer'
+                      : isParentActive && hasChildren
+                        ? 'bg-teal-50/70 text-primary font-semibold cursor-pointer'
+                        : 'text-slate-800 hover:text-slate-800 hover:bg-slate-50 cursor-pointer'
                 }`}
               >
                 <div
@@ -174,7 +231,10 @@ export const SidebarMenu: React.FC<SidebarMenuProps> = ({ isCollapsed, onCloseMo
                           className={`shrink-0 ${isSubActive ? 'text-white' : 'text-slate-300'}`}
                         >
                           {subItem.icon ? (
-                            <DynamicIcon name={subItem.icon} className="w-3.5 h-3.5 text-slate-700" />
+                            <DynamicIcon
+                              name={subItem.icon}
+                              className="w-3.5 h-3.5 text-slate-700"
+                            />
                           ) : (
                             <Circle className="w-2 h-2 fill-current" />
                           )}
