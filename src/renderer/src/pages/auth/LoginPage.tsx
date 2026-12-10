@@ -153,9 +153,7 @@ export const LoginPage: React.FC = () => {
           }
         } catch (permErr: any) {
           console.error('Failed to sync manual permission:', permErr)
-          toast.warn(
-            `Manual permission sync failed: ${permErr?.message || 'Unknown error'}`
-          )
+          toast.warn(`Manual permission sync failed: ${permErr?.message || 'Unknown error'}`)
         }
 
         setSyncStatus({
@@ -185,7 +183,34 @@ export const LoginPage: React.FC = () => {
       setIsSyncing(false)
     }
   }
+
   //3
+  const timeToSeconds = (timeStr?: string): number => {
+    if (!timeStr) return 0
+    const parts = timeStr.split(':').map(Number)
+    return (parts[0] || 0) * 3600 + (parts[1] || 0) * 60 + (parts[2] || 0)
+  }
+
+  const isWithinAnyShift = (shifts: { startTime?: string; endTime?: string }[]): boolean => {
+    if (!shifts || shifts.length === 0) return false
+
+    const now = new Date()
+    const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds()
+
+    return shifts.some((s) => {
+      if (!s.startTime || !s.endTime) return false
+      const startSec = timeToSeconds(s.startTime)
+      const endSec = timeToSeconds(s.endTime)
+      if (startSec === endSec) return false
+
+      if (startSec < endSec) {
+        return nowSec >= startSec && nowSec < endSec
+      }
+      // Overnight shift (e.g. 22:00:00 to 02:00:00)
+      return nowSec >= startSec || nowSec < endSec
+    })
+  }
+  //4
   // Real login authentication
   const handleLogin = async (e?: React.FormEvent): Promise<void> => {
     if (e) e.preventDefault()
@@ -200,6 +225,15 @@ export const LoginPage: React.FC = () => {
     }
     try {
       setIsLoggingIn(true)
+
+      // Check if current time is inside an active shift
+      const shifts = await window.api.getShifts()
+      const shiftList = Array.isArray(shifts) ? shifts : []
+      if (!isWithinAnyShift(shiftList)) {
+        toast.error('Login is not allowed ! Shift Time is Over.')
+        return
+      }
+
       const loggedUser = await login(trimmedUser, password)
       toast.success(`Welcome back, ${loggedUser.userName}!`)
       navigate('/admin')

@@ -266,15 +266,15 @@ export const PeriodicReport: React.FC = () => {
 
       return [
         item.route_name || item.route_code || '',
-        mKg.toFixed(1),
-        mFat.toFixed(1),
-        mSnf.toFixed(1),
-        eKg.toFixed(1),
-        eFat.toFixed(1),
-        eSnf.toFixed(1),
-        rowTotalKg.toFixed(1),
-        rowTotalFat.toFixed(1),
-        rowTotalSnf.toFixed(1)
+        mKg,
+        mFat,
+        mSnf,
+        eKg,
+        eFat,
+        eSnf,
+        rowTotalKg,
+        rowTotalFat,
+        rowTotalSnf
       ]
     })
 
@@ -282,15 +282,15 @@ export const PeriodicReport: React.FC = () => {
     const foot = [
       [
         'Total',
-        totals.morningTotalKg.toFixed(1),
-        totals.morningAvgFat.toFixed(1),
-        totals.morningAvgSnf.toFixed(1),
-        totals.eveningTotalKg.toFixed(1),
-        totals.eveningAvgFat.toFixed(1),
-        totals.eveningAvgSnf.toFixed(1),
-        totals.combinedTotalKg.toFixed(1),
-        totals.combinedAvgFat.toFixed(1),
-        totals.combinedAvgSnf.toFixed(1)
+        totals.morningTotalKg,
+        totals.morningAvgFat,
+        totals.morningAvgSnf,
+        totals.eveningTotalKg,
+        totals.eveningAvgFat,
+        totals.eveningAvgSnf,
+        totals.combinedTotalKg,
+        totals.combinedAvgFat,
+        totals.combinedAvgSnf
       ]
     ]
 
@@ -514,35 +514,35 @@ export const PeriodicReport: React.FC = () => {
 
                       {/* Morning Metrics */}
                       <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
-                        {mKg.toFixed(1)}
+                        {mKg}
                       </td>
                       <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
-                        {mFat.toFixed(1)}
+                        {mFat}
                       </td>
                       <td className="py-2.5 px-3 text-right tabular-nums text-slate-700 border-r border-slate-100">
-                        {mSnf.toFixed(1)}
+                        {mSnf}
                       </td>
 
                       {/* Evening Metrics */}
                       <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
-                        {eKg.toFixed(1)}
+                        {eKg}
                       </td>
                       <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
-                        {eFat.toFixed(1)}
+                        {eFat}
                       </td>
                       <td className="py-2.5 px-3 text-right tabular-nums text-slate-700 border-r border-slate-100">
-                        {eSnf.toFixed(1)}
+                        {eSnf}
                       </td>
 
                       {/* Total Metrics */}
                       <td className="py-2.5 px-3 text-right tabular-nums font-bold text-slate-900 bg-slate-50/30">
-                        {rowTotalKg.toFixed(1)}
+                        {rowTotalKg}
                       </td>
                       <td className="py-2.5 px-3 text-right tabular-nums font-bold text-slate-800 bg-slate-50/30">
-                        {rowTotalFat.toFixed(1)}
+                        {rowTotalFat}
                       </td>
                       <td className="py-2.5 px-3 text-right tabular-nums font-bold text-slate-800 bg-slate-50/30">
-                        {rowTotalSnf.toFixed(1)}
+                        {rowTotalSnf}
                       </td>
                     </tr>
                   )
@@ -557,35 +557,35 @@ export const PeriodicReport: React.FC = () => {
 
                   {/* Morning Totals */}
                   <td className="py-2.5 px-3 text-right tabular-nums">
-                    {totals.morningTotalKg.toFixed(1)}
+                    {totals.morningTotalKg.toFixed(2)}
                   </td>
                   <td className="py-2.5 px-3 text-right tabular-nums">
-                    {totals.morningAvgFat.toFixed(1)}
+                    {totals.morningAvgFat.toFixed(2)}
                   </td>
                   <td className="py-2.5 px-3 text-right tabular-nums border-r border-slate-200">
-                    {totals.morningAvgSnf.toFixed(1)}
+                    {totals.morningAvgSnf.toFixed(2)}
                   </td>
 
                   {/* Evening Totals */}
                   <td className="py-2.5 px-3 text-right tabular-nums">
-                    {totals.eveningTotalKg.toFixed(1)}
+                    {totals.eveningTotalKg.toFixed(2)}
                   </td>
                   <td className="py-2.5 px-3 text-right tabular-nums">
-                    {totals.eveningAvgFat.toFixed(1)}
+                    {totals.eveningAvgFat.toFixed(2)}
                   </td>
                   <td className="py-2.5 px-3 text-right tabular-nums border-r border-slate-200">
-                    {totals.eveningAvgSnf.toFixed(1)}
+                    {totals.eveningAvgSnf.toFixed(2)}
                   </td>
 
                   {/* Combined Totals */}
                   <td className="py-2.5 px-3 text-right tabular-nums text-slate-900">
-                    {totals.combinedTotalKg.toFixed(1)}
+                    {totals.combinedTotalKg.toFixed(2)}
                   </td>
                   <td className="py-2.5 px-3 text-right tabular-nums">
-                    {totals.combinedAvgFat.toFixed(1)}
+                    {totals.combinedAvgFat.toFixed(2)}
                   </td>
                   <td className="py-2.5 px-3 text-right tabular-nums">
-                    {totals.combinedAvgSnf.toFixed(1)}
+                    {totals.combinedAvgSnf.toFixed(2)}
                   </td>
                 </tr>
               </tfoot>
