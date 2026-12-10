@@ -508,9 +508,178 @@ export const ManualCollection: React.FC = () => {
   }, [selectedRoute, entries, routes, shift])
 
   // Save Collection
+  // const handleSaveCollection = async () => {
+  //   if (!shift) {
+  //     toast.warn('Please select Shift.')
+  //     return
+  //   }
+  //   if (!plant) {
+  //     toast.warn('Please select Chilling Center.')
+  //     return
+  //   }
+  //   if (!weightSystem) {
+  //     toast.warn('Please select Weight System.')
+  //     return
+  //   }
+  //   if (!cansType) {
+  //     toast.warn('Please select Cans Type.')
+  //     return
+  //   }
+  //   if (!milkType) {
+  //     toast.warn('Please select Milk Type.')
+  //     return
+  //   }
+  //   if (!milkStatus) {
+  //     toast.warn('Please select Milk Status.')
+  //     return
+  //   }
+  //   if (!selectedRoute) {
+  //     toast.warn('Please select Route Name.')
+  //     setTimeout(() => {
+  //       const routeInput = document.getElementById('route-select-input') as HTMLInputElement | null
+  //       routeInput?.focus()
+  //     }, 100)
+  //     return
+  //   }
+  //   if (!selectedVendor) {
+  //     toast.warn('Please select DSK Name.')
+  //     setTimeout(() => {
+  //       const dskInput = document.getElementById('vendor-select-input') as HTMLInputElement | null
+  //       dskInput?.focus()
+  //     }, 100)
+  //     return
+  //   }
+  //   if (!noOfCans || Number(noOfCans) <= 0) {
+  //     toast.warn('Please enter valid No. of Cans (greater than 0).')
+  //     setTimeout(() => {
+  //       const cansInput = document.getElementById('no-of-cans-input') as HTMLInputElement | null
+
+  //       cansInput?.focus()
+  //     }, 100)
+  //     return
+  //   }
+  //   if (!weightCans || Number(weightCans) <= 0) {
+  //     toast.warn('Please enter valid Weight (greater than 0).')
+  //     setTimeout(() => {
+  //       const weightInput = document.getElementById('weight-input') as HTMLInputElement | null
+
+  //       weightInput?.focus()
+  //     }, 100)
+  //     return
+  //   }
+  //   if (!fat || Number(fat) <= 0) {
+  //     toast.warn('Please enter valid FAT.')
+  //     document.getElementById('fat-input')?.focus()
+  //     return
+  //   }
+  //   if (!snf || Number(snf) <= 0) {
+  //     toast.warn('Please enter valid SNF.')
+  //     document.getElementById('snf-input')?.focus()
+  //     return
+  //   }
+  //   if (!fat || isNaN(Number(fat)) || Number(fat) < 3.2) {
+  //     toast.warn('FAT cannot be less than 3.2.')
+  //     document.getElementById('fat-input')?.focus()
+  //     return
+  //   }
+  //   if (!snf || isNaN(Number(snf)) || Number(snf) < 7.5) {
+  //     toast.warn('SNF cannot be less than 7.5.')
+  //     document.getElementById('snf-input')?.focus()
+  //     return
+  //   }
+  //   // if (!clr || Number(clr) <= 0) {
+  //   //   toast.warn('Please enter valid CLR.')
+  //   //   return
+  //   // }
+
+  //   try {
+  //     const currentRoute = routes.find(
+  //       (r) => String(r.id) === selectedRoute || (r as any).routeCode === selectedRoute
+  //     )
+  //     const rootCode =
+  //       (currentRoute as any)?.routeCode || currentRoute?.routeName || selectedRoute || 'ROOT001'
+
+  //     const currentVendor = vendors.find(
+  //       (v) => String(v.id) === selectedVendor || v.vendorCode === selectedVendor
+  //     )
+  //     const vendorCode = currentVendor?.vendorCode || selectedVendor
+
+  //     const weightNum = Number(Number(weightCans).toFixed(1)) || 0
+  //     const cansNum = Number(noOfCans) || 0
+  //     const fatNum = Number(Number(fat).toFixed(1)) || 0
+  //     const snfNum = Number(Number(snf).toFixed(1)) || 0
+  //     //   const clrNum = Number(Number(clr).toFixed(1)) || 0
+
+  //     const payload = {
+  //       plant: String(user?.plant || plant),
+  //       userCode: userCode,
+  //       rootCode: rootCode,
+  //       vendorCode: vendorCode,
+  //       shift: Number(shift),
+  //       canType: cansType,
+  //       weightSystem: weightSystem,
+  //       milkType: String(milkType),
+  //       milkStatus: String(milkStatus),
+  //       tipingTime: currentTime,
+  //       noOfCans: cansNum,
+  //       grossWeight: weightNum,
+  //       netWeight: weightNum,
+  //       netLtr: weightNum,
+  //       fat: fatNum,
+  //       snf: snfNum,
+  //       clr: 0,
+  //       entry: entry
+  //     }
+
+  //     if (typeof window !== 'undefined' && (window as any).api?.saveMilkCollection) {
+  //       await (window as any).api.saveMilkCollection(payload)
+  //     }
+
+  //     toast.success('Manual milk collection saved successfully!')
+
+  //     // Reset entry fields (Keep selectedRoute active)
+  //     setSelectedVendor('')
+  //     setNoOfCans('')
+  //     setWeightCans('')
+  //     setFat('')
+  //     setSnf('')
+  //     //   setClr('')
+
+  //     // Auto-focus Vendor input for the next entry
+  //     setTimeout(() => {
+  //       const vendorInput = document.getElementById(
+  //         'vendor-select-input'
+  //       ) as HTMLInputElement | null
+  //       vendorInput?.focus()
+  //     }, 100)
+
+  //     await fetchCollections()
+  //     await fetchLastSampleDate()
+  //   } catch (error: any) {
+  //     console.error('Failed to save manual milk collection:', error)
+  //     toast.error(error?.message || String(error))
+  //   } finally {
+  //     await fetchCollections()
+  //   }
+  // }
+  // Save Collection
   const handleSaveCollection = async () => {
     if (!shift) {
       toast.warn('Please select Shift.')
+      return
+    }
+
+    try {
+      if (typeof window !== 'undefined' && window.api?.checkMannual) {
+        const isManualAllowed = await window.api.checkMannual(Number(shift))
+        if (!isManualAllowed) {
+          toast.error('Manual collection permission is not active for this shift.')
+          return
+        }
+      }
+    } catch (error) {
+      console.error('Failed to verify manual collection permission:', error)
+      toast.error('Failed to verify manual collection permission.')
       return
     }
     if (!plant) {
