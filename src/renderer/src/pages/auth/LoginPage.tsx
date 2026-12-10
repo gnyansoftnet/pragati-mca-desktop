@@ -90,60 +90,6 @@ export const LoginPage: React.FC = () => {
     setShowConfirmModal(true)
   }
 
-  // 2. Triggered when user confirms sync in the popup
-  // const handleConfirmSync = async () => {
-  //   const trimmedPlant = plantCode.trim()
-  //   // 1. Double check real internet reachability before initiating sync
-  //   const hasNet = await verifyConnection()
-  //   if (!hasNet) {
-  //     toast.error('Cannot sync: No internet connection! Please check your network.')
-  //     setShowConfirmModal(false)
-  //     setSyncStatus({
-  //       type: 'error',
-  //       text: 'Offline: Internet connection is required to sync plant data.'
-  //     })
-  //     return
-  //   }
-  //   // 2. Internet is OK -> proceed with sync
-  //   try {
-  //     setIsSyncing(true)
-
-  //     const res = await window.api.syncUser(trimmedPlant, initial)
-  //     if (res && res.success === 1) {
-  //       const successMsg = res.message || 'User batch sync completed successfully'
-  //       toast.success(successMsg)
-  //       setSyncStatus({
-  //         type: 'success',
-  //         text: `${successMsg}${res.total !== undefined ? ` (Total: ${res.total})` : ''}`
-  //       })
-  //       setPlantCode('')
-  //       setShowConfirmModal(false)
-  //       const existsAfterSync = await window.api.usersExist()
-  //       const foundAfterSync = Boolean(existsAfterSync)
-  //       setHasUsers(foundAfterSync)
-  //       if (foundAfterSync) {
-  //         setTimeout(() => {
-  //           setShowSyncInput(false)
-  //           setSyncStatus(null)
-  //         }, 1500)
-  //       }
-  //     } else {
-  //       toast.error(res?.message || 'Sync failed from server.')
-  //       setShowConfirmModal(false)
-  //     }
-
-  //     try {
-  //       await window.api.syncMaster()
-  //     } catch (err) {
-  //       console.warn('Silent sync masterdata error:', err)
-  //     }
-  //   } catch (err: any) {
-  //     toast.error(err?.message || 'Failed to sync users.')
-  //     setShowConfirmModal(false)
-  //   } finally {
-  //     setIsSyncing(false)
-  //   }
-  // }
   const handleConfirmSync = async () => {
     const trimmedPlant = plantCode.trim()
 
@@ -186,6 +132,29 @@ export const LoginPage: React.FC = () => {
           console.error('Failed to sync master data:', masterErr)
           toast.warn(
             `Users synced, but master data sync failed: ${masterErr?.message || 'Unknown error'}`
+          )
+        }
+
+        // Step 3: Sync Manual Collection Permission right after Master Data
+        try {
+          const today = new Date()
+          const currentDate = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, '0'),
+            String(today.getDate()).padStart(2, '0')
+          ].join('-') // YYYY-MM-DD
+          const permRes = await window.api.syncMannualPermission(trimmedPlant, currentDate)
+          if (
+            permRes &&
+            !(permRes.success === 1 || (permRes as any).success === true) &&
+            permRes.message
+          ) {
+            toast.warn(permRes.message)
+          }
+        } catch (permErr: any) {
+          console.error('Failed to sync manual permission:', permErr)
+          toast.warn(
+            `Manual permission sync failed: ${permErr?.message || 'Unknown error'}`
           )
         }
 

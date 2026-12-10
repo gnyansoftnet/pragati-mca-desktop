@@ -45,6 +45,7 @@ import {
 } from '@shared/dtos/master/master.dto'
 import { PeriodicReportDto } from '@shared/dtos/reports/periodic-report.dto'
 import { PaginatedRejectionMilkReportDto } from '@shared/dtos/reports/rejection-milk-report.dto'
+import { PermissionDto } from '@shared/dtos/user/permission.dto'
 
 declare global {
   interface Window {
