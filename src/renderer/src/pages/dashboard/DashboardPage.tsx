@@ -312,24 +312,24 @@ export const DashboardPage: React.FC = () => {
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex items-start justify-between">
           <div className="space-y-0.3">
             <h5 className="text-[14px] font-semibold text-slate-800 tracking-wider">
-              <u>Todays Collection</u>
+              <u>Today's Collection</u>
             </h5>
             <div className="flex items-center gap-2">
               <p className="text-[12px] font-semibold text-slate-400 tracking-wider">Total Milk:</p>
               <p className="text-[12px] font-bold text-slate-800 uppercase">
-                {Number(counts.milkColleWeight || 0).toFixed(1)} kg
+                {Number(counts.milkColleWeight || 0)} kg
               </p>
             </div>
             <div className="flex items-center gap-2">
               <p className="text-[12px] font-semibold text-slate-400 tracking-wider">Morning:</p>
               <p className="text-[12px] font-bold text-slate-800 uppercase">
-                {Number(counts.morningMilkColleWeight || 0).toFixed(1)} kg
+                {Number(counts.morningMilkColleWeight || 0)} kg
               </p>
             </div>
             <div className="flex items-center gap-2">
               <p className="text-[12px] font-semibold text-slate-400 tracking-wider">Evening:</p>
               <p className="text-[12px] font-bold text-slate-800 uppercase">
-                {Number(counts.eveningMilkColleWeight || 0).toFixed(1)} kg
+                {Number(counts.eveningMilkColleWeight || 0)} kg
               </p>
             </div>
           </div>
@@ -342,24 +342,24 @@ export const DashboardPage: React.FC = () => {
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex items-start justify-between">
           <div className="space-y-0.3">
             <h5 className="text-[14px] font-semibold text-slate-800 tracking-wider">
-              <u>Todays Rejection</u>
+              <u>Today's Rejection</u>
             </h5>
             <div className="flex items-center gap-2">
               <p className="text-[12px] font-semibold text-slate-400 tracking-wider">Total Milk:</p>
               <p className="text-[12px] font-bold text-slate-800 uppercase">
-                {Number(counts.milkRejWeight || 0).toFixed(1)} kg
+                {Number(counts.milkRejWeight || 0)} kg
               </p>
             </div>
             <div className="flex items-center gap-2">
               <p className="text-[12px] font-semibold text-slate-400 tracking-wider">Morning:</p>
               <p className="text-[12px] font-bold text-slate-800 uppercase">
-                {Number(counts.morningMilkRejWeight || 0).toFixed(1)} kg
+                {Number(counts.morningMilkRejWeight || 0)} kg
               </p>
             </div>
             <div className="flex items-center gap-2">
               <p className="text-[12px] font-semibold text-slate-400 tracking-wider">Evening:</p>
               <p className="text-[12px] font-bold text-slate-800 uppercase">
-                {Number(counts.eveningMilkRejWeight || 0).toFixed(1)} kg
+                {Number(counts.eveningMilkRejWeight || 0)} kg
               </p>
             </div>
           </div>
@@ -372,7 +372,7 @@ export const DashboardPage: React.FC = () => {
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex items-start justify-between">
           <div className="space-y-0.3">
             <h5 className="text-[14px] font-semibold text-slate-800 tracking-wider">
-              <u>Todays Samples</u>
+              <u>Today's Samples</u>
             </h5>
             <div className="flex items-center gap-2">
               <p className="text-[12px] font-semibold text-slate-400 tracking-wider">
@@ -591,19 +591,19 @@ export const DashboardPage: React.FC = () => {
                       </td>
                       <td className="py-2 px-2 font-semibold text-primary">{item.noOfCans}</td>
                       <td className="py-2 px-2 font-bold text-emerald-600">
-                        {Number(item.grossWeight).toFixed(1)}
+                        {Number(item.grossWeight)}
                       </td>
                       <td className="py-2 px-2 font-bold text-emerald-600">
-                        {Number(item.netWeight).toFixed(1)}
+                        {Number(item.netWeight)}
                       </td>
                       <td className="py-2 px-2 font-bold text-emerald-600">
-                        {Number(item.netLtr).toFixed(1)}
+                        {Number(item.netLtr)}
                       </td>
                       <td className="py-2 px-2 font-bold text-slate-800">
-                        {Number(item.fat || 0) > 0 ? `${Number(item.fat).toFixed(1)}%` : '0.0%'}
+                        {Number(item.fat || 0) > 0 ? `${Number(item.fat)}%` : '0.0%'}
                       </td>
                       <td className="py-2 px-2 font-bold text-slate-800">
-                        {Number(item.snf || 0) > 0 ? `${Number(item.snf).toFixed(1)}%` : '0.0%'}
+                        {Number(item.snf || 0) > 0 ? `${Number(item.snf)}%` : '0.0%'}
                       </td>
                       <td className="py-2 px-2 font-bold text-slate-800">{item.clr}</td>
                       <td className="py-2 px-2 font-semibold text-primary">{item.tipingTime}</td>
