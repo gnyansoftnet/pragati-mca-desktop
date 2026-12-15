@@ -1,43 +1,46 @@
-appId: com.electron.app
-productName: pragati-mca-desktop
+appId: com.softnet.pragatimca
+productName: Pragati MCA
+copyright: Copyright © 2026 Softnet Technoware Pvt. Ltd.
+
 directories:
-  buildResources: build
+  buildResources: resources
+  output: dist
+
 files:
   - '!**/.vscode/*'
-  - '!src/*'
+  - '!src/**'
+  - '!**/*.map'
   - '!electron.vite.config.{js,ts,mjs,cjs}'
   - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
   - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
   - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+
+asar: true
 asarUnpack:
   - resources/**
+  - node_modules/serialport/**
+  - node_modules/@serialport/**
+
+npmRebuild: true
+
 win:
-  executableName: pragati-mca-desktop
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: resources/icon.png
+  executableName: PragatiMCA
+
 nsis:
-  artifactName: ${name}-${version}-setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
   shortcutName: ${productName}
   uninstallDisplayName: ${productName}
-  createDesktopShortcut: always
-mac:
-  entitlementsInherit: build/entitlements.mac.plist
-  extendInfo:
-    - NSCameraUsageDescription: Application requests access to the device's camera.
-    - NSMicrophoneUsageDescription: Application requests access to the device's microphone.
-    - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
-    - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
-  notarize: false
-dmg:
-  artifactName: ${name}-${version}.${ext}
-linux:
-  target:
-    - AppImage
-    - snap
-    - deb
-  maintainer: electronjs.org
-  category: Utility
-appImage:
-  artifactName: ${name}-${version}.${ext}
-npmRebuild: false
+  artifactName: ${name}-Setup-${version}.${ext}
+
 publish:
   provider: generic
-  url: https://example.com/auto-updates
+  url: https://softnet.co.in/
