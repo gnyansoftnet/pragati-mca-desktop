@@ -9,4 +9,5 @@ export interface IProcurmentSyncService {
   syncUpMilkRejection(data: MilkRejectionSyncRequestDto): Promise<MilkCollectionSyncResultDto>
   syncToWebMilkCollection(date: string, shift: number): Promise<MilkCollectionSyncResultDto>
   syncToWebMilkRejection(date: string, shift: number): Promise<MilkCollectionSyncResultDto>
+  syncToWebMilkCollectionWithoutAnalyze(date: string, shift: number): Promise<MilkCollectionSyncResultDto>
 }

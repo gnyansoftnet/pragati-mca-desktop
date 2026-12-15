@@ -80,6 +80,9 @@ const api = {
   syncMilkCollection: (date: string, shift: number): Promise<SyncSucess> =>
     ipcRenderer.invoke('procurement-sync:syncMilkCollection', date, shift),
 
+  syncToWebMilkCollectionWithoutAnalyze: (date: string, shift: number): Promise<SyncSucess> =>
+    ipcRenderer.invoke('procurement-sync:syncToWebMilkCollectionWithoutAnalyze', date, shift),
+
   syncMilkRejection: (date: string, shift: number): Promise<SyncSucess> =>
     ipcRenderer.invoke('procurement-sync:syncMilkRejection', date, shift),
 

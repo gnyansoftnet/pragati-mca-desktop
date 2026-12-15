@@ -22,6 +22,35 @@ export class ProcurmentSyncService implements IProcurmentSyncService {
     private readonly proSyncRepo: IProcurmentSyncRepo,
     private readonly api: ApiService
   ) {}
+  async syncToWebMilkCollectionWithoutAnalyze(
+    date: string,
+    shift: number
+  ): Promise<MilkCollectionSyncResultDto> {
+    try {
+      const milkList: MilkCollectionRow[] = await this.proSyncRepo.getMilkCollectionsByDate(
+        date,
+        shift,
+        AppConstant.pending,
+        AppConstant.analyze_false
+      )
+      if (milkList.length === 0) {
+        throw new DatabaseError('As for your date range their is no analyzed data')
+      }
+      const collectionMilk: MilkCollectionSyncRequestDto = milkList.map(toMilkCollectionSave)
+      const response: MilkCollectionSyncResultDto = await this.syncUpMilkCollection(collectionMilk)
+      if (response.success == 1) {
+        const ids: number[] = milkList.map((row) => row.id)
+        await this.proSyncRepo.markSyncedWithRetryMilkCollection(ids)
+        await this.proSyncRepo.addMilkCollectionSyncLog(date, date, AppConstant.sucess)
+      } else {
+        await this.proSyncRepo.addMilkCollectionSyncLog(date, date, AppConstant.failed)
+      }
+      return response
+    } catch (error) {
+      if (error instanceof AppError) throw error
+      throw new DatabaseError('Failed to sync milk collection', { cause: error })
+    }
+  }
 
   async syncUpMilkCollection(
     data: MilkCollectionSyncRequestDto

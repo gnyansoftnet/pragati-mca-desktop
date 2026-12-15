@@ -37,6 +37,11 @@ export function registerSyncIpc(): void {
       proService.syncToWebMilkCollection(date, shift)
   )
   ipcMain.handle(
+    'procurement-sync:syncToWebMilkCollectionWithoutAnalyze',
+    (_event, date: string, shift: number): Promise<any> =>
+      proService.syncToWebMilkCollectionWithoutAnalyze(date, shift)
+  )
+  ipcMain.handle(
     'procurement-sync:syncMilkRejection',
     (_event, date: string, shift: number): Promise<any> =>
       proService.syncToWebMilkRejection(date, shift)
