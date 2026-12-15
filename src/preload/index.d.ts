@@ -79,6 +79,7 @@ declare global {
       syncVendors: (plant: string) => Promise<SyncSucess>
       syncSupervisors: (plant: string) => Promise<SyncSucess>
       syncMilkCollection: (date: string, shift: number) => Promise<any>
+      syncToWebMilkCollectionWithoutAnalyze: (date: string, shift: number) => Promise<any>
       syncMilkRejection: (date: string, shift: number) => Promise<any>
 
       // ================================MASTER========================
