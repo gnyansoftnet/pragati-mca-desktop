@@ -1,10 +1,11 @@
 {
   "name": "pragati-mca-desktop",
+  "productName": "Pragati MCA",
   "version": "1.0.0",
-  "description": "An Electron application with React and TypeScript",
+  "description": "Pragati MCA milk collection desktop application",
   "main": "./out/main/index.js",
-  "author": "example.com",
-  "homepage": "https://electron-vite.org",
+  "author": "Softnet Technoware",
+  "homepage": "https://softnet.co.in/",
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
