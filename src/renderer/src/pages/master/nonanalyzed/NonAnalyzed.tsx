@@ -148,9 +148,15 @@ export const NonAnalyzed: React.FC = () => {
 
         await fetchPaginatedCollections(1, pageSize, searchQuery, appliedShift, appliedDate)
       } else {
-        toast.error(
-          result?.message || result?.data?.message || 'Failed to sync non-analyzed milk collections.'
-        )
+        // toast.error(
+        //   result?.message || result?.data?.message || 'Failed to sync non-analyzed milk collections.'
+        // )
+        const errorMessage =
+          result?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+          result?.data?.message ||
+          'Failed to sync non-analyzed milk collections.'
+
+        toast.error(errorMessage)
       }
     } catch (error: any) {
       console.error('Failed to sync non-analyzed milk collection:', error)

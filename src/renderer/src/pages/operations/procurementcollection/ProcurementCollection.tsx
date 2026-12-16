@@ -766,7 +766,13 @@ export const ProcurementCollection: React.FC = () => {
     } catch (error) {
       console.error('Failed to save milk collection:', error)
       // toast.error('Failed to save milk collection. Please try again.')
-      toast.error(error?.message || String(error))
+      // toast.error(error?.message || String(error))
+      const errorMessage =
+        error?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        error?.message ||
+        'Failed to save milk collection. Please try again.'
+
+      toast.error(errorMessage)
     } finally {
       await fetchCollections()
     }

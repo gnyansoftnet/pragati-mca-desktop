@@ -179,7 +179,9 @@ export const Rejection: React.FC = () => {
         if (shouldFocusDskRef.current) {
           shouldFocusDskRef.current = false
           setTimeout(() => {
-            const dskInput = document.getElementById('vendor-select-input') as HTMLInputElement | null
+            const dskInput = document.getElementById(
+              'vendor-select-input'
+            ) as HTMLInputElement | null
             dskInput?.focus()
           }, 80)
         }
@@ -507,7 +509,13 @@ export const Rejection: React.FC = () => {
       setReasonFor('')
     } catch (error: any) {
       console.error('Failed to save milk rejection:', error)
-      toast.error(error?.message || 'Failed to save milk rejection.')
+      // toast.error(error?.message || 'Failed to save milk rejection.')
+      const errorMessage =
+        error?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        error?.message ||
+        'Failed to save milk rejection.'
+
+      toast.error(errorMessage)
     } finally {
       fetchPaginatedRejections(1, pageSize, searchQuery, shift)
       setLoadingSave(false)

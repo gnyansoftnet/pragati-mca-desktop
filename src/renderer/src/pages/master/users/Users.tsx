@@ -125,7 +125,13 @@ export const Users: React.FC = () => {
         logout()
         navigate('/')
       } else {
-        toast.error(result?.message || 'Failed to sync users from server.')
+        // toast.error(result?.message || 'Failed to sync users from server.')
+        const errorMessage =
+        result?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        result?.message ||
+        'Failed to sync users from server.'
+
+      toast.error(errorMessage)
       }
     } catch (error: any) {
       console.error('Failed to sync users:', error)

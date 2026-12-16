@@ -43,6 +43,19 @@ export const LoginPage: React.FC = () => {
   const [checkingUsers, setCheckingUsers] = useState<boolean>(true)
   const [initial, setInitial] = useState<string>('true')
 
+  // const checkUsersExist = async (): Promise<void> => {
+  //   try {
+  //     setCheckingUsers(true)
+  //     const exists = await window.api.usersExist()
+  //     const found = Boolean(exists)
+  //     setHasUsers(found)
+  //     setShowSyncInput(!found)
+  //   } catch (error) {
+  //     console.error('Failed to check usersExist:', error)
+  //   } finally {
+  //     setCheckingUsers(false)
+  //   }
+  // }
   const checkUsersExist = async (): Promise<void> => {
     try {
       setCheckingUsers(true)
@@ -50,6 +63,21 @@ export const LoginPage: React.FC = () => {
       const found = Boolean(exists)
       setHasUsers(found)
       setShowSyncInput(!found)
+
+      if (found) {
+        try {
+          const plant = await window.api.checkPlant()
+          const trimmedPlant = plant ? String(plant).trim() : ''
+          if (trimmedPlant) {
+            const hasNet = await verifyConnection()
+            if (hasNet) {
+              await window.api.syncUser(trimmedPlant, 'false')
+            }
+          }
+        } catch (syncError) {
+          console.warn('Auto user sync on load failed:', syncError)
+        }
+      }
     } catch (error) {
       console.error('Failed to check usersExist:', error)
     } finally {
@@ -173,11 +201,23 @@ export const LoginPage: React.FC = () => {
           }, 1500)
         }
       } else {
-        toast.error(res?.message || 'Sync failed from server.')
+        // toast.error(res?.message || 'Sync failed from server.')
+        const errorMessage =
+        res?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        res?.message ||
+        'Sync failed from server.'
+
+      toast.error(errorMessage)
         setShowConfirmModal(false)
       }
     } catch (err: any) {
-      toast.error(err?.message || 'Failed to sync users.')
+      // toast.error(err?.message || 'Failed to sync users.')
+      const errorMessage =
+        err?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        err?.message ||
+        'Failed to sync users.'
+
+      toast.error(errorMessage)
       setShowConfirmModal(false)
     } finally {
       setIsSyncing(false)
@@ -239,7 +279,13 @@ export const LoginPage: React.FC = () => {
       navigate('/admin')
     } catch (error: any) {
       console.error('Login failed:', error)
-      toast.error(error?.message || 'Invalid username or password. Please try again.')
+      // toast.error(error?.message || 'Invalid username or password. Please try again.')
+      const errorMessage =
+        error?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        error?.message ||
+        'Invalid username or password. Please try again.'
+
+      toast.error(errorMessage)
     } finally {
       setIsLoggingIn(false)
     }

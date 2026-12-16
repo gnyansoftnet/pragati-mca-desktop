@@ -35,7 +35,6 @@ export const PeriodicReport: React.FC = () => {
   const [reportData, setReportData] = useState<PeriodicReportDto[]>([])
   const [loading, setLoading] = useState<boolean>(false)
 
-
   // Prevent fromDate from being greater than toDate
   const handleFromDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFrom = e.target.value
@@ -83,7 +82,13 @@ export const PeriodicReport: React.FC = () => {
       }
     } catch (error: any) {
       console.error('Failed to load periodic report:', error)
-      toast.error(error?.message || 'Failed to load periodic report.')
+      // toast.error(error?.message || 'Failed to load periodic report.')
+      const errorMessage =
+        error?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        error?.message ||
+        'Failed to load periodic report.'
+
+      toast.error(errorMessage)
     } finally {
       setLoading(false)
     }
@@ -513,23 +518,15 @@ export const PeriodicReport: React.FC = () => {
                       </td>
 
                       {/* Morning Metrics */}
-                      <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
-                        {mKg}
-                      </td>
-                      <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
-                        {mFat}
-                      </td>
+                      <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">{mKg}</td>
+                      <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">{mFat}</td>
                       <td className="py-2.5 px-3 text-right tabular-nums text-slate-700 border-r border-slate-100">
                         {mSnf}
                       </td>
 
                       {/* Evening Metrics */}
-                      <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
-                        {eKg}
-                      </td>
-                      <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
-                        {eFat}
-                      </td>
+                      <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">{eKg}</td>
+                      <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">{eFat}</td>
                       <td className="py-2.5 px-3 text-right tabular-nums text-slate-700 border-r border-slate-100">
                         {eSnf}
                       </td>

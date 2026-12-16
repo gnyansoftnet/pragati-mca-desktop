@@ -826,7 +826,13 @@ export const ManualCollection: React.FC = () => {
       await fetchLastSampleDate()
     } catch (error: any) {
       console.error('Failed to save manual milk collection:', error)
-      toast.error(error?.message || String(error))
+      // toast.error(error?.message || String(error))
+      const errorMessage =
+        error?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        error?.message ||
+        'Failed to save manual milk collection. Please try again.'
+
+      toast.error(errorMessage)
     } finally {
       await fetchCollections()
     }

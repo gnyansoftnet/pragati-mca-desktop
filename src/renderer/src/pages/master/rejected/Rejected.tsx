@@ -164,7 +164,13 @@ export const Rejected: React.FC = () => {
 
         await fetchPaginatedRejections(1, pageSize, searchQuery, appliedShift, appliedDate)
       } else {
-        toast.error(result?.message || result?.data?.message || 'Failed to sync milk rejections.')
+        // toast.error(result?.message || result?.data?.message || 'Failed to sync milk rejections.')
+        const errorMessage =
+        result?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        result?.data?.message ||
+        'Failed to sync milk rejections.'
+
+      toast.error(errorMessage)
       }
     } catch (error: any) {
       console.error('Failed to sync milk rejection:', error)
