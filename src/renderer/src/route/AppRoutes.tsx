@@ -9,6 +9,7 @@ import { MilkCollectionPage } from '../pages/operations/MilkCollectionPage'
 import { MacineConnection } from '../pages/operations/macineconnection/MacineConnection'
 import { ProcurementCollection } from '../pages/operations/procurementcollection/ProcurementCollection'
 import { ManualCollection } from '../pages/operations/manualcollection/ManualCollection'
+import { NonAnalyzed } from '../pages/master/nonanalyzed/NonAnalyzed'
 // import { PortConnection } from '../pages/operations/portconnection/PortConnection'
 import { Analyze } from '../pages/operations/analyze/Analyze'
 import { Rootes } from '../pages/master/rootes/Rootes'
@@ -42,6 +43,7 @@ export const AppRoutes: React.FC = () => {
           <Route path="machine-connection" element={<MacineConnection />} />
           <Route path="procurement-collection" element={<ProcurementCollection />} />
           <Route path="manual-collection" element={<ManualCollection />} />
+          <Route path="not-analyzed-data" element={<NonAnalyzed />} />
           
           
           <Route path="users" element={<Users />} />
