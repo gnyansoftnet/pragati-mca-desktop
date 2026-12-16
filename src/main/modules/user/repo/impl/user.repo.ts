@@ -1,6 +1,6 @@
 import { injectable } from 'tsyringe'
 import { db } from '../../../../core/config/database.config'
-import { CountRow, PagedUserRows, UserRow } from '../../dto/user.rows'
+import { CountRow, PagedUserRows, PlantRow, UserRow } from '../../dto/user.rows'
 import { RowDataPacket } from 'mysql2'
 import { IUserRepo } from '../i-user.repo'
 import { PermissionRow } from '../../dto/permission.row'
@@ -13,6 +13,15 @@ const SQL_FIND_USER_BY_NAME = `
 
 @injectable()
 export class UserRepo implements IUserRepo {
+  async checkPlant(): Promise<PlantRow | null> {
+    const [rows] = await db.query<PlantRow[]>(
+      `SELECT
+      plant
+     FROM user
+     LIMIT 1`
+    )
+    return rows[0] ?? null
+  }
   async checkMannual(shift: number): Promise<boolean> {
     const now = new Date()
     const currentDate = [

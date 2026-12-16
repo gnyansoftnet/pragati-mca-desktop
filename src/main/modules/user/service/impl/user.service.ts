@@ -1,8 +1,13 @@
 import { inject, injectable } from 'tsyringe'
 import { PasswordService } from '../password.service'
-import type { PaginatedUsersDto, UserResponseDto } from '@shared/dtos/user/user.dto'
+import type { PaginatedUsersDto, UserPLantDto, UserResponseDto } from '@shared/dtos/user/user.dto'
 import { PaginationRequestDto } from '@shared/dtos/pagination.dto'
-import { AppError, DatabaseError, ValidationError } from '../../../../utils/app-errors'
+import {
+  AppError,
+  DatabaseError,
+  NotFoundError,
+  ValidationError
+} from '../../../../utils/app-errors'
 import { IUserService } from '../i-user.service'
 import { TOKENS } from '../../../../core/di/token'
 import type { IUserRepo } from '../../repo/i-user.repo'
@@ -15,6 +20,19 @@ export class UserService implements IUserService {
     @inject(TOKENS.UserRepo) private readonly userRepo: IUserRepo,
     @inject(PasswordService) private readonly passwordService: PasswordService
   ) {}
+
+  async checkPlant(): Promise<string | null> {
+    try {
+      const data = await this.userRepo.checkPlant()
+      if (!data) {
+        throw new NotFoundError('User plant not found') // or your AppError subclass
+      }
+      return data.plant
+    } catch (error: any) {
+      if (error instanceof AppError) throw error
+      throw new DatabaseError('Failed to ', { cause: error })
+    }
+  }
   async checkMannual(shift: number): Promise<boolean> {
     try {
       return await this.userRepo.checkMannual(shift)

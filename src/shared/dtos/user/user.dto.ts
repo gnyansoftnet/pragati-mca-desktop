@@ -12,3 +12,7 @@ export interface UserResponseDto {
 
 }
 export type PaginatedUsersDto = PaginatedResponseDto<UserResponseDto>
+
+export interface UserPLantDto{
+  plant:string
+}

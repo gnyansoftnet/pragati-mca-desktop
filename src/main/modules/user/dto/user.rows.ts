@@ -42,3 +42,6 @@ export interface SyncMannualPermissionRow extends RowDataPacket {
   message: string
   total: number
 }
+export interface PlantRow extends RowDataPacket {
+  plant: string
+}

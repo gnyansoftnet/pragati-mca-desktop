@@ -54,6 +54,7 @@ declare global {
       // =============================USER==========================
       login: (userName: string, password: string) => Promise<UserResponseDto>
       usersExist: () => Promise<boolean>
+      checkPlant: () => Promise<string | null>
       checkMannual: (shift: number) => Promise<boolean>
       getMenu: (userId: number) => Promise<PermissionDto[]>
       getPaginatedUsers: (params: PaginationRequestDto) => Promise<PaginatedUsersDto>

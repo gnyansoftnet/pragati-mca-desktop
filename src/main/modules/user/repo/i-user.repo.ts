@@ -1,8 +1,9 @@
 import { PermissionRow } from '../dto/permission.row'
-import { PagedUserRows, UserRow } from '../dto/user.rows'
+import { PagedUserRows, PlantRow, UserRow } from '../dto/user.rows'
 
 export interface IUserRepo {
   usersExist(): Promise<boolean>
+  checkPlant(): Promise<PlantRow | null>
   findByUserName(userName: string): Promise<UserRow | undefined>
   getPaginatedUsers(
     search: string | undefined,
