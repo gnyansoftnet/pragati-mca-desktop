@@ -215,7 +215,7 @@ export const NonAnalyzed: React.FC = () => {
                   <strong className="text-slate-800">{user?.plantName || user?.plant}</strong>
                 </span>
                 <span>
-                  User: <strong className="text-slate-800">{user?.userName || '-'}</strong>
+                  User: <strong className="text-slate-800">{user?.userName || ''}</strong>
                 </span>
                 <span>
                   Date:{' '}

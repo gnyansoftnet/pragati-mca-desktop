@@ -903,7 +903,7 @@ export const ManualCollection: React.FC = () => {
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-secondary border border-secondary/30">
             <Clock className="w-3.5 h-3.5 text-secondary" />
-            Last Collected: {loadingLastSampleDate ? 'Loading...' : lastSampleDate || '-'}
+            Last Collected: {loadingLastSampleDate ? 'Loading...' : lastSampleDate || ''}
           </span>
         </div>
       </div>

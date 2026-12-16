@@ -193,7 +193,7 @@ export const Users: React.FC = () => {
                   Plant: <strong className="text-slate-800 ">{user?.plant || '1102'}</strong>
                 </span>
                 <span>
-                  User: <strong className="text-slate-800">{user?.userName || '-'}</strong>
+                  User: <strong className="text-slate-800">{user?.userName || ''}</strong>
                 </span>
               </div>
 
@@ -266,9 +266,9 @@ export const Users: React.FC = () => {
                     </td>
                     <td className="py-2.5 px-3 font-semibold text-primary">{item.userCode}</td>
                     <td className="py-2.5 px-3 font-semibold text-slate-800">{item.userName}</td>
-                    <td className="py-2.5 px-3 text-slate-600">{item.role || '-'}</td>
-                    <td className="py-2.5 px-3 text-slate-600">{item.plant || '-'}</td>
-                    <td className="py-2.5 px-3 text-slate-600">{item.plantName || '-'}</td>
+                    <td className="py-2.5 px-3 text-slate-600">{item.role || ''}</td>
+                    <td className="py-2.5 px-3 text-slate-600">{item.plant || ''}</td>
+                    <td className="py-2.5 px-3 text-slate-600">{item.plantName || ''}</td>
                   </tr>
                 ))}
             </tbody>
