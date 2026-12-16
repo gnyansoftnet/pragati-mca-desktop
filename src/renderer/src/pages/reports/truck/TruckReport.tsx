@@ -204,7 +204,13 @@ export const TruckReport: React.FC = () => {
       }
     } catch (error: any) {
       console.error('Failed to load truck sheet report:', error)
-      toast.error(error?.message || 'Failed to load truck sheet report.')
+      // toast.error(error?.message || 'Failed to load truck sheet report.')
+      const errorMessage =
+        error?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        error?.message ||
+        'Failed to load truck sheet report.'
+
+      toast.error(errorMessage)
     } finally {
       setLoading(false)
     }
@@ -638,9 +644,7 @@ export const TruckReport: React.FC = () => {
                     <td className="py-2 px-2 font-semibold text-primary">
                       {item.vendorCode || ''}
                     </td>
-                    <td className="py-2 px-2 font-semibold text-slate-800">
-                      {item.dskName || ''}
-                    </td>
+                    <td className="py-2 px-2 font-semibold text-slate-800">{item.dskName || ''}</td>
 
                     <td className="py-2 px-2 font-semibold text-primary">{item.noOfCans ?? 0}</td>
                     <td className="py-2 px-2 font-bold text-slate-800">

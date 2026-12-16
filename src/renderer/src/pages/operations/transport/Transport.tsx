@@ -210,7 +210,13 @@ export const Transport: React.FC = () => {
       handleClearForm()
     } catch (error: any) {
       console.error('Failed to save transport:', error)
-      toast.error(error?.message || 'Failed to save transport.')
+      // toast.error(error?.message || 'Failed to save transport.')
+      const errorMessage =
+        error?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        error?.message ||
+        'Failed to save transport.'
+
+      toast.error(errorMessage)
     } finally {
       setLoadingSave(false)
     }

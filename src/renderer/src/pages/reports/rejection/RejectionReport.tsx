@@ -211,7 +211,13 @@ export const RejectionReport: React.FC = () => {
       }
     } catch (error: any) {
       console.error('Failed to load rejection report:', error)
-      toast.error(error?.message || 'Failed to load rejection report.')
+      // toast.error(error?.message || 'Failed to load rejection report.')
+      const errorMessage =
+        error?.message?.match(/(?:\w+Error):\s*(.*)/)?.[1]?.trim() ||
+        error?.message ||
+        'Failed to load rejection report.'
+
+      toast.error(errorMessage)
     } finally {
       setLoading(false)
     }
@@ -617,9 +623,7 @@ export const RejectionReport: React.FC = () => {
                       {item.routeName || item.route || ''}
                     </td>
                     <td className="py-2 px-2 text-slate-700">{item.dskCode || ''}</td>
-                    <td className="py-2 px-2 font-semibold text-slate-800">
-                      {item.dskName || ''}
-                    </td>
+                    <td className="py-2 px-2 font-semibold text-slate-800">{item.dskName || ''}</td>
                     <td className="py-2 px-2 text-slate-700">
                       {item.supervisorName || item.supervisor || ''}
                     </td>
