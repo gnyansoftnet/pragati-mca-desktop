@@ -156,7 +156,8 @@ import {
   FileCheck,
   AlertTriangle,
   Car,
-  Layers
+  Layers,
+  RotateCwFadingClock
 } from 'lucide-react'
 import { useAuth } from '../../../context/AuthContext'
 
@@ -171,13 +172,16 @@ export const SidebarSignOut: React.FC<SidebarSignOutProps> = ({ isCollapsed }) =
 
   const procurementMenu = pushMenus.find((item) => item.path === '/analyzed-sample')
   const rejectionMenu = pushMenus.find((item) => item.path === '/rejected-sample')
+  const notAnalyzedMenu = pushMenus.find((item) => item.path === '/not-analyzed-data')
   const hasPushAccess = Boolean(procurementMenu || rejectionMenu)
 
   // Track active sub-routes
-  const isAnalyzedActive = Boolean(procurementMenu) && location.pathname === '/admin/analyzed-sample'
+  const isAnalyzedActive =
+    Boolean(procurementMenu) && location.pathname === '/admin/analyzed-sample'
   const isRejectedActive = Boolean(rejectionMenu) && location.pathname === '/admin/rejected-sample'
   const isTransportActive = location.pathname === '/admin/transport-sample'
-  const isParentActive = isAnalyzedActive || isRejectedActive || isTransportActive
+  const isNotAnalyzedActive = location.pathname === '/admin/not-analyzed-data'
+  const isParentActive = isAnalyzedActive || isRejectedActive || isTransportActive ||isNotAnalyzedActive
 
   // Accordion state (expanded by default or when an item is active)
   const [isExpanded, setIsExpanded] = useState<boolean>(false)
@@ -204,6 +208,10 @@ export const SidebarSignOut: React.FC<SidebarSignOutProps> = ({ isCollapsed }) =
 
   const handleAnalyzed = (): void => {
     navigate('/admin/analyzed-sample')
+  }
+
+  const handleNotAnalyzed = (): void => {
+    navigate('/admin/not-analyzed-data')
   }
 
   const handleTransport = (): void => {
@@ -260,7 +268,9 @@ export const SidebarSignOut: React.FC<SidebarSignOutProps> = ({ isCollapsed }) =
                       : 'text-slate-800 hover:text-slate-900 hover:bg-slate-100/70'
                   }`}
                 >
-                  <div className={`shrink-0  ${isAnalyzedActive ? 'text-white ' : 'text-slate-800'}`}>
+                  <div
+                    className={`shrink-0  ${isAnalyzedActive ? 'text-white ' : 'text-slate-800'}`}
+                  >
                     <FileCheck className="w-3.5 h-3.5 " />
                   </div>
                   <span className="truncate text-left flex-1">{procurementMenu.title}</span>
@@ -281,6 +291,23 @@ export const SidebarSignOut: React.FC<SidebarSignOutProps> = ({ isCollapsed }) =
                     <AlertTriangle className="w-3.5 h-3.5" />
                   </div>
                   <span className="truncate text-left flex-1">{rejectionMenu.title}</span>
+                </button>
+              )}
+
+              {notAnalyzedMenu && (
+                <button
+                  type="button"
+                  onClick={handleNotAnalyzed}
+                  className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-all duration-150 cursor-pointer ${
+                    isNotAnalyzedActive
+                      ? 'bg-linear-to-r from-primary to-secondary text-white shadow-xs font-semibold'
+                      : 'text-slate-800 hover:text-slate-900 hover:bg-slate-100/70'
+                  }`}
+                >
+                  <div className={`shrink-0 ${isNotAnalyzedActive ? 'text-white' : 'text-slate-800'}`}>
+                    <RotateCwFadingClock className="w-3.5 h-3.5" />
+                  </div>
+                  <span className="truncate text-left flex-1">{notAnalyzedMenu.title}</span>
                 </button>
               )}
 

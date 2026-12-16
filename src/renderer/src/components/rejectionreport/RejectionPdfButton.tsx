@@ -33,17 +33,17 @@ export const RejectionPdfButton: React.FC<RejectionPdfButtonProps> = ({ item, us
       // Exact data variables (Unchanged)
       const docNo = String(item.id ?? 1).padStart(4, '0')
       const docDate = formatDateDDMMYYYY(item.createdAt || new Date())
-      const dskName = item.dskName || '-'
-      const dskCode = item.dskCode || '-'
+      const dskName = item.dskName || ''
+      const dskCode = item.dskCode || ''
       const plantId = String(item.plant || user?.plant || '')
       const route = (item as any).routeName
         ? `${(item as any).routeName}${item.route ? `(${item.route})` : ''}`
-        : item.route || '-'
-      const supervisor = item.supervisor || '-'
+        : item.route || ''
+      const supervisor = item.supervisor || ''
       const shift = String(item.shiftName || (Number(item.shift) === 1 ? 'morning' : 'evening'))
       const cans = String(item.noOfCanes ?? (item as any).noOfCans ?? 0)
       const qty = `${Number(item.aproxQuantity || 0)} KG`
-      const reason = item.reason || '-'
+      const reason = item.reason || ''
       const plantName = String(user?.plantName || '')
       const plantAddress = `${plantId}, ${plantName}`
 

@@ -256,6 +256,7 @@ const ROUTE_PATH_MAP: Record<string, string> = {
   'procurement data': '/analyzed-sample',
   'rejection data': '/rejected-sample',
   'rejected data': '/rejected-sample',
+  'not analyzed data': '/not-analyzed-data',
 
   // Master Submenus
   routes: '/routes',
@@ -300,7 +301,7 @@ const DEFAULT_ICON_MAP: Record<string, string> = {
   'rejection report': 'TestTubes'
 }
 
-const PUSH_TO_SERVER_NAMES = new Set(['procurement data', 'rejection data', 'rejected data'])
+const PUSH_TO_SERVER_NAMES = new Set(['procurement data', 'rejection data', 'rejected data', 'not analyzed data'])
 
 export const getRoutePath = (pageName: string): string => {
   const clean = pageName.trim().toLowerCase()
